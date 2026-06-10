@@ -45,8 +45,8 @@ const skills = [
     name: "Motion Graphics",
     level: 85,
     icon: "◈",
-    iconBg: "rgba(147, 51, 234, 0.1)",
-    iconColor: "#9333ea",
+    iconBg: "rgba(192, 132, 252, 0.4)",
+    iconColor: "#c084fc",
     category: "Skill",
   },
   {
@@ -75,6 +75,17 @@ const skills = [
     iconBg: "#4a2200",
     iconColor: "#ff8800",
     category: "Plugin",
+  },
+  {
+    id: "mlbb",
+    name: "Mythic Immortal",
+    level: 100,
+    stars: 232,
+    iconSize: "w-20 h-20",
+    icon: <img src="/ml-immortal.png" alt="MLBB" className="w-full h-full object-cover rounded-xl" />,
+    iconBg: "#1a0011",
+    iconColor: "#ff0077",
+    category: "Achievement",
   },
 ];
 
@@ -153,7 +164,7 @@ function SkillBadge({ skill, index }) {
     >
       {/* Icon */}
       <div
-        className="w-14 h-14 rounded-xl flex items-center justify-center mb-3 text-xl font-black transition-all duration-300 group-hover:scale-110"
+        className={`${skill.iconSize || "w-14 h-14"} rounded-xl flex items-center justify-center mb-3 text-xl font-black transition-all duration-300 group-hover:scale-110`}
         style={{
           background: skill.iconBg,
           color: skill.iconColor,
@@ -190,7 +201,7 @@ function SkillBadge({ skill, index }) {
         className="text-[10px] font-mono mt-1.5"
         style={{ color: skill.iconColor, opacity: 0.8 }}
       >
-        {skill.level}%
+        {skill.stars ? `${skill.stars} Stars` : `${skill.level}%`}
       </p>
     </motion.div>
   );
@@ -243,6 +254,7 @@ export default function AboutSkills() {
         </div>
 
         {/* Timeline */}
+        <div id="journey" className="scroll-mt-24">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -322,6 +334,7 @@ export default function AboutSkills() {
               );
             })}
           </div>
+        </div>
         </div>
       </div>
     </section>

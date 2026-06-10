@@ -21,12 +21,8 @@ function drawFrame(ctx, width, height, progress, particles) {
   const { bg1, bg2, gridAlphaBase } = getBgColors();
   const shapeColor = getShapeColor();
 
-  // Background gradient
-  const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
-  bgGrad.addColorStop(0, bg1);
-  bgGrad.addColorStop(1, bg2);
-  ctx.fillStyle = bgGrad;
-  ctx.fillRect(0, 0, width, height);
+  // Background gradient is now handled globally by CSS
+  // so we just leave the canvas transparent and only draw shapes on top
 
   const t = progress;
 

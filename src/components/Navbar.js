@@ -2,12 +2,13 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Moon, Sun, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 const navLinks = [
   { label: "Home", href: "#home" },
-  { label: "Projects", href: "#works" },
   { label: "Skills", href: "#skills" },
+  { label: "Timeline", href: "#journey" },
+  { label: "Project", href: "#works" },
   { label: "Socials", href: "#contact" },
 ];
 
@@ -15,23 +16,6 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("Home");
   const [menuOpen, setMenuOpen] = useState(false);
-  const [theme, setTheme] = useState("light");
-
-  useEffect(() => {
-    // Load saved theme
-    const saved = localStorage.getItem("portfolio-theme") || "light";
-    setTheme(saved);
-    document.documentElement.setAttribute("data-theme", saved);
-  }, []);
-
-  const toggleTheme = () => {
-    const next = theme === "light" ? "dark" : "light";
-    setTheme(next);
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("portfolio-theme", next);
-    // Dispatch a custom event so CanvasBackground can react
-    window.dispatchEvent(new CustomEvent("theme-change", { detail: next }));
-  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -41,8 +25,8 @@ export default function Navbar() {
 
   // Scroll-spy: auto-detect which section is in view
   useEffect(() => {
-    const sectionIds = ["home", "works", "skills", "contact"];
-    const labelMap = { home: "Home", works: "Projects", skills: "Skills", contact: "Socials" };
+    const sectionIds = ["home", "skills", "journey", "works", "contact"];
+    const labelMap = { home: "Home", skills: "Skills", journey: "Timeline", works: "Project", contact: "Socials" };
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -71,150 +55,113 @@ export default function Navbar() {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed top-0 left-0 right-0 z-50 pointer-events-none"
+      className="fixed top-0 left-0 right-0 z-50 pointer-events-none pt-6"
       style={{ fontFamily: "var(--font-outfit), sans-serif" }}
     >
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between pointer-events-auto">
+      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between pointer-events-auto">
 
-          {/* ── Logo & Admin Link ── */}
-          <div className="flex items-center gap-3 group">
-            {/* Profile Picture Box (Admin Login) */}
-            <a href="/admin-portal" aria-label="Admin Login">
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="w-10 h-10 rounded-full flex items-center justify-center relative overflow-hidden flex-shrink-0 cursor-pointer border-2"
-                style={{
-                  borderColor: "var(--accent-primary)",
-                  boxShadow: "0 4px 12px rgba(0,0,0,0.2)",
-                  background: "transparent"
-                }}
-              >
-                <motion.img 
-                  src="/profile2.png" 
-                  alt="Profile"
-                  className="w-full h-full object-cover"
-                  animate={{ rotate: 360 }}
-                  transition={{ repeat: Infinity, duration: 8, ease: "linear" }}
-                />
-              </motion.div>
+        {/* ── Left: Logo & Admin Dropdown ── */}
+        <div className="flex-1 flex items-center justify-start">
+          <div className="relative flex flex-col group/profile py-2">
+            <a href="#home" onClick={() => setActive("Home")} className="flex items-center gap-3 relative z-10">
+              <div className="w-11 h-11 rounded-full overflow-hidden bg-white/10 flex items-center justify-center transition-transform group-hover/profile:scale-110 border-2 border-[var(--accent-primary)]/50 shadow-[0_0_10px_var(--accent-primary)]">
+                <img src="/profile.png" alt="KID" className="w-full h-full object-cover" />
+              </div>
+              <div className="flex flex-col leading-tight mt-0.5">
+                <span className="font-black text-xl tracking-[0.1em] text-white drop-shadow-md transition-colors group-hover/profile:text-[var(--accent-primary)]">KID</span>
+                <span className="text-[10px] font-bold tracking-[0.2em] text-white/90">キッド</span>
+              </div>
             </a>
-
-            {/* Text (Home) */}
-            <a href="#home" onClick={() => setActive("Home")} className="flex flex-col leading-none">
-              <span
-                className="font-black text-base tracking-[0.12em] mograph-title-shadow hover:text-accent-primary transition-colors duration-300"
-                style={{ fontFamily: "var(--font-outfit), sans-serif", color: "var(--text-primary)" }}
+            
+            {/* Admin Dropdown Button (Hidden + animation) */}
+            <div className="absolute left-2 top-0 pt-[48px] opacity-0 -translate-y-4 group-hover/profile:opacity-100 group-hover/profile:translate-y-0 transition-all duration-400 pointer-events-none group-hover/profile:pointer-events-auto z-0 flex flex-col items-center">
+              <div className="w-0.5 h-3 bg-white/20 mb-1 rounded-full" />
+              <a 
+                href="/admin-portal"
+                className="w-7 h-7 rounded-full bg-[#0a0515]/80 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-purple-500 hover:border-transparent hover:shadow-[0_0_15px_rgba(168,85,247,0.5)] hover:scale-110 transition-all"
+                title="Admin Portal"
               >
-                KID
-              </span>
-              <span
-                className="text-[9px] tracking-[0.15em] mt-0.5"
-                style={{ color: "var(--accent-muted)", opacity: 0.8, fontFamily: "var(--font-inter), sans-serif" }}
-              >
-                キドスキー
-              </span>
-            </a>
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </a>
+            </div>
           </div>
+        </div>
 
-          {/* ── Desktop Nav ── */}
-          <nav className="hidden md:flex items-center gap-2">
-            {/* Active pill nav */}
-            <div className="flex items-center space-x-1 p-1.5 bg-slate-100/50 border border-black/[0.05] rounded-2xl backdrop-blur-md shadow-md mr-3">
-              {navLinks.map((link) => (
+        {/* ── Center: Pill Nav ── */}
+        <nav 
+          className={`hidden md:flex items-center rounded-full p-1.5 transition-all duration-300 ${
+            scrolled 
+              ? "bg-white/10 backdrop-blur-md border border-white/10 shadow-lg" 
+              : "bg-white/95 backdrop-blur-sm shadow-[0_0_20px_rgba(255,255,255,0.2)]"
+          }`}
+        >
+          <div className="flex items-center px-2 space-x-1">
+            {navLinks.map((link) => {
+              const isActive = active === link.label;
+              return (
                 <motion.a
                   key={link.label}
                   href={link.href}
                   onClick={() => setActive(link.label)}
-                  className={`relative px-4 py-2 text-sm font-bold tracking-wide rounded-xl transition-colors duration-200 ${
-                    active === link.label
-                      ? "text-white"
-                      : "text-slate-500 hover:text-slate-900"
+                  className={`relative px-4 py-2 text-xs sm:text-sm font-semibold tracking-wide rounded-full transition-colors duration-200 ${
+                    isActive 
+                      ? "text-white" 
+                      : (scrolled ? "text-white/60 hover:text-white" : "text-black/60 hover:text-black")
                   }`}
-                  whileHover={{ scale: 1.05 }}
                 >
-                  {active === link.label && (
+                  {isActive && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 rounded-xl bg-accent-primary"
+                      className="absolute inset-0 rounded-full bg-black shadow-md"
                       transition={{ type: "spring", stiffness: 350, damping: 30 }}
                     />
                   )}
                   <span className="relative z-10">{link.label}</span>
                 </motion.a>
-              ))}
-            </div>
+              );
+            })}
+          </div>
+        </nav>
 
-            {/* Theme Toggle */}
-            <motion.button
-              onClick={toggleTheme}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-              className="w-9 h-9 rounded-full flex items-center justify-center border border-black/[0.05] shadow-md transition-all duration-300 mr-2"
-              style={{
-                background: theme === "dark" ? "rgba(239,68,68,0.15)" : "rgba(0,0,0,0.03)",
-                color: "var(--accent-primary)",
-              }}
-              aria-label="Toggle theme"
-              id="theme-toggle"
-            >
-              <AnimatePresence mode="wait">
-                {theme === "light" ? (
-                  <motion.div key="moon" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>
-                    <Moon size={16} />
-                  </motion.div>
-                ) : (
-                  <motion.div key="sun" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.2 }}>
-                    <Sun size={16} />
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.button>
-          </nav>
-
-          {/* ── Mobile: theme toggle + burger ── */}
+        {/* ── Right: Mobile Burger ── */}
+        <div className="flex-1 flex items-center justify-end">
+          {/* Mobile Burger */}
           <div className="md:hidden flex items-center gap-2">
             <button
-              onClick={toggleTheme}
-              className="w-9 h-9 flex items-center justify-center rounded-full border border-black/[0.05] shadow-sm"
-              style={{ color: "var(--accent-primary)", background: theme === "dark" ? "rgba(239,68,68,0.1)" : "rgba(0,0,0,0.03)" }}
-              aria-label="Toggle theme"
-            >
-              {theme === "light" ? <Moon size={16} /> : <Sun size={16} />}
-            </button>
-            <button
-              id="mobile-menu-btn"
-              className="w-9 h-9 flex items-center justify-center text-accent-primary"
+              className="w-9 h-9 flex items-center justify-center text-white bg-white/10 rounded-full"
               onClick={() => setMenuOpen((v) => !v)}
-              aria-label="Toggle Menu"
             >
               {menuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
 
+      </div>
+
       {/* Mobile Menu */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden mx-4 mt-1 rounded-2xl shadow-xl overflow-hidden border border-black/[0.05]"
-            style={{ background: theme === "dark" ? "#1a1a1a" : "#ffffff" }}
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            className="md:hidden mx-6 mt-4 rounded-2xl overflow-hidden border border-white/10 bg-[#0a0515]/90 backdrop-blur-xl pointer-events-auto"
           >
-            <div className="p-4 flex flex-col gap-1">
+            <div className="p-4 flex flex-col gap-2">
               {navLinks.map((link) => (
-                <motion.a
+                <a
                   key={link.label}
                   href={link.href}
                   onClick={() => { setActive(link.label); setMenuOpen(false); }}
-                  whileHover={{ x: 8 }}
-                  className="px-4 py-3 text-sm font-medium hover:text-accent-primary border border-transparent hover:bg-slate-50 rounded-xl transition-all"
-                  style={{ color: "var(--text-muted)" }}
+                  className={`px-4 py-3 text-sm font-medium rounded-xl transition-all ${
+                    active === link.label ? "bg-white/10 text-white" : "text-white/60 hover:text-white hover:bg-white/5"
+                  }`}
                 >
                   {link.label}
-                </motion.a>
+                </a>
               ))}
             </div>
           </motion.div>

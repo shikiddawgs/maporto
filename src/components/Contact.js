@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, AnimatePresence } from "framer-motion";
+import Plasma from "./Plasma";
 
 const socialLinks = [
   {
@@ -136,6 +137,42 @@ export default function Contact() {
       .catch(() => {});
   }, []);
 
+  // Listen to global music player state
+  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+  const [elapsed, setElapsed] = useState(16); // Start at 00:16
+
+  useEffect(() => {
+    // Check initial state
+    if (typeof window !== 'undefined' && window.__isMusicPlaying) {
+      setIsMusicPlaying(true);
+    }
+
+    const handlePlay = () => setIsMusicPlaying(true);
+    const handlePause = () => setIsMusicPlaying(false);
+
+    window.addEventListener('global-music-play', handlePlay);
+    window.addEventListener('global-music-pause', handlePause);
+
+    return () => {
+      window.removeEventListener('global-music-play', handlePlay);
+      window.removeEventListener('global-music-pause', handlePause);
+    };
+  }, []);
+
+  // Update elapsed time for the Spotify overlay (always running for aesthetic)
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setElapsed(prev => prev >= 191 ? 0 : prev + 1); // 191 is 03:11
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const formatTime = (seconds) => {
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+  };
+
   // Staggered container animation
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -176,7 +213,7 @@ export default function Contact() {
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-4xl sm:text-5xl font-black text-black mograph-title-shadow mb-4"
+            className="text-4xl sm:text-5xl font-black text-white drop-shadow-md mb-4"
             style={{ fontFamily: "var(--font-outfit), sans-serif" }}
           >
             Find Me
@@ -189,164 +226,294 @@ export default function Contact() {
           />
         </motion.div>
 
-        {/* Main Profile Card */}
+        {/* Main Profile Card (Discord Style) */}
         <motion.div
           initial={{ opacity: 0, y: 50, scale: 0.9 }}
           animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
           transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="glass-card rounded-3xl p-8 text-center relative overflow-hidden"
+          className="w-full max-w-[380px] mx-auto rounded-[2rem] text-left relative overflow-hidden border border-white/10 shadow-[0_20px_40px_rgba(0,0,0,0.5)]"
+          style={{ background: "linear-gradient(180deg, rgba(20,20,40,0.9) 0%, rgba(10,10,20,0.9) 100%)" }}
         >
-          {/* Floating particles inside card */}
-          <FloatingParticles />
-
-          {/* Animated top accent line */}
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={inView ? { scaleX: 1 } : {}}
-            transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}
-            className="absolute top-0 left-0 right-0 h-1 bg-accent-primary opacity-60 origin-left"
-          />
-
-          {/* Avatar — bounce in */}
-          <motion.div
-            initial={{ scale: 0, rotate: -180 }}
-            animate={inView ? { scale: 1, rotate: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.4, type: "spring", stiffness: 180, damping: 15 }}
-            className="w-24 h-24 mx-auto mb-5 rounded-full flex items-center justify-center relative overflow-hidden"
-            style={{
-              background: "transparent",
-              boxShadow: "0 8px 30px rgba(0,0,0,0.15)",
-              border: "3px solid var(--accent-primary)",
-            }}
-          >
-            <img
-              src="/profile.png"
-              alt="Profile"
-              className="w-full h-full object-cover rounded-full"
-              onError={(e) => {
-                // Fallback to letter if no image
-                e.target.style.display = "none";
-                e.target.nextSibling.style.display = "flex";
-              }}
+          {/* Plasma Background */}
+          <div className="absolute inset-0 z-0 opacity-40 mix-blend-screen pointer-events-none">
+            <Plasma 
+              color="#a855f7"
+              speed={0.5}
+              direction="forward"
+              scale={1.2}
+              opacity={0.8}
+              mouseInteractive={false}
             />
-            <div className="absolute inset-0 items-center justify-center font-black text-4xl text-white hidden"
-              style={{ fontFamily: "var(--font-outfit), sans-serif", background: "var(--accent-primary)" }}
-            >
-              K
+          </div>
+
+          {/* Banner */}
+          <div className="h-32 w-full relative z-10 bg-[#4c1d95] overflow-hidden">
+            <video 
+              src="/banner.mp4" 
+              className="w-full h-full object-cover opacity-80" 
+              autoPlay 
+              muted 
+              loop 
+              playsInline
+              onError={(e) => {
+                e.target.style.display = 'none';
+                e.target.nextSibling.style.display = 'block';
+              }} 
+            />
+            {/* Fallback Gradient if video fails */}
+            <div className="absolute inset-0" style={{ display: 'none', background: "linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%)" }}>
+              <FloatingParticles />
+              <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_center,_transparent_0%,_#000_100%)]"></div>
             </div>
-          </motion.div>
+          </div>
 
-          {/* Name — typewriter-like reveal */}
-          <motion.h3
-            initial={{ opacity: 0, y: 15 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.6 }}
-            className="text-2xl font-black text-black mograph-title-shadow mb-1"
-            style={{ fontFamily: "var(--font-outfit), sans-serif" }}
-          >
-            kidoskiee
-          </motion.h3>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={inView ? { opacity: 1 } : {}}
-            transition={{ duration: 0.5, delay: 0.7 }}
-            className="text-slate-500 text-sm font-medium mb-6"
-          >
-            hi everything is here
-          </motion.p>
-
-          {/* Status Card — slide in */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={{ scale: 1.02 }}
-            className="glass rounded-2xl p-4 mb-6 flex items-center gap-3 text-left cursor-default"
-            style={{ border: "1px solid var(--border-subtle)" }}
-          >
-            <motion.div
-              className="w-10 h-10 rounded-full flex-shrink-0 relative overflow-hidden"
-              style={{ border: "2px solid var(--accent-primary)" }}
-              animate={{ scale: [1, 1.08, 1] }}
-              transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-            >
-              <img
-                src="/profile2.png"
-                alt="Profile"
-                className="w-full h-full object-cover rounded-full"
-                onError={(e) => {
-                  e.target.style.display = "none";
-                  e.target.nextSibling.style.display = "flex";
-                }}
+          {/* Avatar & Profile Top */}
+          <div className="relative px-6 pb-8">
+            {/* Ambient Body Overlay */}
+            <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E")' }}></div>
+            <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-b-[2rem]">
+              <FloatingParticles />
+              
+              {/* Mograph Shapes Overlay */}
+              {/* Rotating Square Outline */}
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                className="absolute -right-8 top-20 w-32 h-32 border-2 border-[#4cc9f0]/30 rounded-xl shadow-[0_0_15px_#4cc9f0]"
               />
-              <div className="absolute inset-0 items-center justify-center font-bold text-sm text-white hidden"
-                style={{ background: "var(--accent-primary)" }}
+              {/* Floating Grid pattern */}
+              <motion.div
+                animate={{ y: [0, 10, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute -left-6 bottom-16 grid grid-cols-3 gap-2 opacity-60"
               >
-                K
+                 {[...Array(9)].map((_,i) => <div key={i} className="w-2 h-2 rounded-[2px] bg-[#4cc9f0] shadow-[0_0_5px_#4cc9f0]" />)}
+              </motion.div>
+              {/* Dashed Line */}
+              <div className="absolute left-1/4 top-32 flex gap-2 opacity-50">
+                 {[...Array(4)].map((_,i) => <div key={i} className="w-6 h-[2px] bg-white/70" />)}
+              </div>
+              {/* Glitchy Plus Sign */}
+              <motion.div
+                animate={{ scale: [1, 1.3, 1], opacity: [0.5, 1, 0.5] }}
+                transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute left-10 top-44 text-[#4cc9f0] text-4xl font-black select-none drop-shadow-[0_0_8px_#4cc9f0]"
+              >
+                +
+              </motion.div>
+              {/* Small Crosses */}
+              <motion.div
+                animate={{ rotate: -180, opacity: [0.3, 0.8, 0.3] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+                className="absolute right-20 bottom-32 text-white/70 text-2xl font-bold select-none"
+              >
+                ×
+              </motion.div>
+              <motion.div
+                animate={{ rotate: 90, scale: [1, 1.1, 1], opacity: [0.4, 0.8, 0.4] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute right-1/4 bottom-12 w-10 h-10 border-2 border-white/40 rounded-md"
+              />
+            </div>
+            <div className="flex justify-between items-start -mt-12 mb-3">
+              {/* Avatar Container */}
+              <motion.div 
+                className="relative z-10"
+                initial={{ scale: 0, rotate: -90, opacity: 0 }}
+                animate={inView ? { scale: 1, rotate: 0, opacity: 1 } : {}}
+                transition={{ duration: 0.6, delay: 0.4, type: "spring", stiffness: 200, damping: 15 }}
+              >
+                <div className="w-[100px] h-[100px] rounded-full border-[6px] border-[#1e1e3c] overflow-hidden bg-[#111]">
+                  <img src="/profile.png" alt="SsnowW" className="w-full h-full object-cover" />
+                </div>
+                {/* Moon Status */}
+                <div className="absolute bottom-0 right-0 w-8 h-8 bg-[#1e1e3c] rounded-full flex items-center justify-center">
+                  <span className="text-lg leading-none -ml-0.5 mt-0.5">🌙</span>
+                </div>
+              </motion.div>
+
+              {/* Status Bubble */}
+              <motion.div 
+                initial={{ opacity: 0, x: 20, scale: 0.8 }}
+                animate={inView ? { opacity: 1, x: 0, scale: 1 } : {}}
+                transition={{ duration: 0.5, delay: 0.6, type: "spring" }}
+                className="bg-[#2a2b30]/80 backdrop-blur-sm border border-white/5 rounded-2xl py-2 px-3 text-[11px] text-white/80 max-w-[140px] mt-14 shadow-md z-10 relative"
+              >
+                <span className="opacity-70 mr-1">💬</span> Pick a mythical creature as a pet
+              </motion.div>
+            </div>
+
+            {/* Profile Info */}
+            <div className="mb-6 relative z-10">
+              {/* Name — per-character reveal from bottom */}
+              <div className="overflow-hidden mb-1">
+                <motion.div
+                  initial={{ y: "100%" }}
+                  animate={inView ? { y: 0 } : {}}
+                  transition={{ duration: 0.6, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <h3
+                    className="text-2xl font-black text-white flex"
+                    style={{ fontFamily: "var(--font-outfit), sans-serif" }}
+                  >
+                    {"SsnowW".split("").map((char, i) => (
+                      <motion.span
+                        key={i}
+                        initial={{ y: 30, opacity: 0 }}
+                        animate={inView ? { y: 0, opacity: 1 } : {}}
+                        transition={{ duration: 0.4, delay: 0.6 + i * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                      >
+                        {char}
+                      </motion.span>
+                    ))}
+                  </h3>
+                </motion.div>
+              </div>
+              {/* Name tag — slide up reveal */}
+              <div className="overflow-hidden">
+                <motion.div
+                  initial={{ y: "100%" }}
+                  animate={inView ? { y: 0 } : {}}
+                  transition={{ duration: 0.6, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <p className="text-sm text-white/90 font-medium flex items-center gap-1.5 flex-wrap">
+                    <span className="inline-flex">
+                      {"kidoskiee".split("").map((char, i) => (
+                        <motion.span
+                          key={`k-${i}`}
+                          initial={{ y: 20, opacity: 0 }}
+                          animate={inView ? { y: 0, opacity: 1 } : {}}
+                          transition={{ duration: 0.3, delay: 0.85 + i * 0.03, ease: [0.22, 1, 0.36, 1] }}
+                        >
+                          {char}
+                        </motion.span>
+                      ))}
+                    </span>
+                    <span className="text-white/40">•</span>
+                    <span className="inline-flex">
+                      {"god".split("").map((char, i) => (
+                        <motion.span
+                          key={`g-${i}`}
+                          initial={{ y: 20, opacity: 0 }}
+                          animate={inView ? { y: 0, opacity: 1 } : {}}
+                          transition={{ duration: 0.3, delay: 1.1 + i * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                        >
+                          {char}
+                        </motion.span>
+                      ))}
+                    </span>
+                    <motion.span
+                      initial={{ scale: 0, opacity: 0 }}
+                      animate={inView ? { scale: 1, opacity: 1 } : {}}
+                      transition={{ duration: 0.4, delay: 1.25, type: "spring", stiffness: 300 }}
+                      className="bg-[#111214]/60 px-1.5 py-0.5 rounded text-xs ml-1 font-bold text-white flex items-center gap-1 border border-white/5"
+                    >
+                      🦋 KIT
+                    </motion.span>
+                  </p>
+                </motion.div>
+              </div>
+            </div>
+
+            {/* Permanent Spotify Activity Overlay */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: 1 }}
+              className="relative z-10 mt-4 mb-2"
+            >
+              <div className="bg-[#111214]/40 rounded-xl p-3 border border-white/5 backdrop-blur-sm">
+                <div className="flex items-center gap-1.5 mb-2">
+                  <span className="text-[#1DB954]">
+                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+                      <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
+                    </svg>
+                  </span>
+                  <span className="text-[11px] font-bold text-white/80 tracking-wider">Listening to Spotify</span>
+                </div>
+                <div className="flex gap-3">
+                  <div className="w-[60px] h-[60px] rounded-md overflow-hidden flex-shrink-0 bg-[#1e1e3c] relative group">
+                    <img 
+                      src="/spotify-cover.jpg" 
+                      onError={(e) => { e.target.onerror = null; e.target.src = "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=200&auto=format&fit=crop"; }} 
+                      alt="Japanese Lofi Vibe" 
+                      className="w-full h-full object-cover" 
+                    />
+                    <div className="absolute top-1 right-1 w-4 h-4 bg-[#1DB954] rounded-full border-[2px] border-[#111214] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <div className="w-1.5 h-1.5 bg-white rounded-full"></div>
+                    </div>
+                  </div>
+                  <div className="flex-1 min-w-0 flex flex-col justify-center">
+                    <h4 className="text-sm font-bold text-white truncate leading-tight hover:underline cursor-pointer">Japanese Lofi Vibe</h4>
+                    <p className="text-xs text-white/70 truncate hover:underline cursor-pointer mt-0.5">Background Music</p>
+                    
+                    {/* Dynamic Progress Bar */}
+                    <div className="mt-2.5 flex items-center gap-2">
+                      <span className="text-[10px] text-white/50 w-8 text-right leading-none font-mono tracking-tighter">
+                        {formatTime(elapsed)}
+                      </span>
+                      <div className="flex-1 h-1 bg-white/30 rounded-full overflow-hidden relative">
+                        <motion.div 
+                          className="absolute top-0 left-0 h-full rounded-full shadow-[0_0_5px_rgba(255,255,255,0.5)]"
+                          style={{ backgroundColor: "#ffffff" }}
+                          animate={{ width: `${(elapsed / 191) * 100}%` }}
+                          transition={{ duration: 1, ease: "linear" }}
+                        />
+                      </div>
+                      <span className="text-[10px] text-white/50 leading-none">03:11</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </motion.div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2">
-                <p className="font-bold text-sm text-slate-800 truncate">kidoskiee</p>
-                <motion.span
-                  className="w-2 h-2 rounded-full bg-accent-primary flex-shrink-0"
-                  animate={{ scale: [1, 1.4, 1], opacity: [1, 0.5, 1] }}
-                  transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-                />
-              </div>
-              <p className="text-xs text-slate-400 font-medium">Are you interested in collaborating with me?</p>
-            </div>
-          </motion.div>
 
-          {/* Social Icons — stagger pop in */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate={inView ? "visible" : "hidden"}
-            className="flex items-center justify-center gap-3 flex-wrap"
-          >
-            {dynamicLinks.map((link, i) => (
-              <motion.a
-                key={link.id}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                id={`social-icon-${link.id}`}
-                variants={{
-                  hidden: { opacity: 0, scale: 0, rotate: -30 },
-                  visible: {
-                    opacity: 1,
-                    scale: 1,
-                    rotate: 0,
-                    transition: {
-                      duration: 0.5,
-                      delay: 0.8 + i * 0.08,
-                      type: "spring",
-                      stiffness: 250,
-                      damping: 15,
+            <div className="w-full h-[1px] bg-white/10 mb-6 mt-6" />
+
+            {/* Socials / Connections */}
+            <p className="text-[10px] font-bold text-white/50 uppercase tracking-wider mb-3">Connect With Me</p>
+            
+            {/* Social Icons */}
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              animate={inView ? "visible" : "hidden"}
+              className="flex items-center gap-3 flex-wrap"
+            >
+              {dynamicLinks.map((link, i) => (
+                <motion.a
+                  key={link.id}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id={`social-icon-${link.id}`}
+                  variants={{
+                    hidden: { opacity: 0, scale: 0 },
+                    visible: {
+                      opacity: 1,
+                      scale: 1,
+                      transition: {
+                        duration: 0.4,
+                        delay: 0.5 + i * 0.05,
+                        type: "spring",
+                        stiffness: 300,
+                      },
                     },
-                  },
-                }}
-                whileHover={{
-                  scale: 1.25,
-                  y: -6,
-                  rotate: [0, -8, 8, 0],
-                  transition: { duration: 0.4 },
-                }}
-                whileTap={{ scale: 0.85 }}
-                className="social-icon-btn w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 cursor-pointer"
-                style={{
-                  color: link.brandColor,
-                  background: `${link.brandColor}12`,
-                  border: `1px solid ${link.brandColor}20`,
-                }}
-                title={link.label}
-              >
-                {link.icon}
-              </motion.a>
-            ))}
-          </motion.div>
+                  }}
+                  whileHover={{ scale: 1.15, y: -2 }}
+                  whileTap={{ scale: 0.9 }}
+                  className="w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 cursor-pointer"
+                  style={{
+                    color: link.brandColor,
+                    background: `${link.brandColor}15`,
+                    border: `1px solid ${link.brandColor}30`,
+                  }}
+                  title={link.label}
+                >
+                  <div style={{ transform: "scale(0.85)" }}>{link.icon}</div>
+                </motion.a>
+              ))}
+            </motion.div>
+          </div>
         </motion.div>
 
         {/* Footer note — fade up */}

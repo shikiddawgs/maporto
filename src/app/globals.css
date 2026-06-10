@@ -1,67 +1,67 @@
 @import "tailwindcss";
 
 :root {
-  /* Core Palette — Clean White Mograph */
-  --bg-void: #ffffff;
-  --bg-deep: #f8fafc;
-  --bg-surface: #f1f5f9;
-  --bg-glass: rgba(255, 255, 255, 0.8);
+  /* Core Palette — Dark Neon Theme */
+  --bg-void: #030014;
+  --bg-deep: #0a0515;
+  --bg-surface: rgba(255, 255, 255, 0.02);
+  --bg-glass: rgba(5, 5, 10, 0.7);
 
-  /* Mograph Accents — Sophisticated Slate/Indigo */
-  --accent-primary: #1e293b;
-  --accent-secondary: #334155;
-  --accent-muted: #64748b;
-  --accent-tint: #e2e8f0;
+  /* Accents — Neon Purple / Cyan */
+  --accent-primary: #a855f7;
+  --accent-secondary: #06b6d4;
+  --accent-muted: #d8b4fe;
+  --accent-tint: #f3e8ff;
   
-  /* Text */
-  --text-primary: #0f172a;
-  --text-muted: #475569;
+  /* Text — White/Light gray for readability on dark background */
+  --text-primary: #f8fafc;
+  --text-muted: #cbd5e1;
   --text-dim: #94a3b8;
 
   /* Borders */
-  --border-light: rgba(0, 0, 0, 0.1);
-  --border-subtle: rgba(0, 0, 0, 0.05);
+  --border-light: rgba(255, 255, 255, 0.1);
+  --border-subtle: rgba(255, 255, 255, 0.05);
 
   /* Shape color for canvas */
-  --shape-color: 0, 0, 0;
+  --shape-color: 168, 85, 247;
 }
 
-/* ===== DARK MODE — Red & Dark Gray ===== */
+/* ===== DARK MODE — Now matching the unified dark purple theme ===== */
 [data-theme='dark'] {
-  --bg-void: #141414;
-  --bg-deep: #1a1a1a;
-  --bg-surface: #222222;
-  --bg-glass: rgba(20, 20, 20, 0.85);
+  --bg-void: #030014;
+  --bg-deep: #0a0515;
+  --bg-surface: rgba(255, 255, 255, 0.02);
+  --bg-glass: rgba(5, 5, 10, 0.7);
 
-  --accent-primary: #ff1a1a;
-  --accent-secondary: #e60000;
-  --accent-muted: #ff4d4d;
-  --accent-tint: #3a1515;
+  --accent-primary: #a855f7;
+  --accent-secondary: #06b6d4;
+  --accent-muted: #d8b4fe;
+  --accent-tint: #f3e8ff;
 
-  --text-primary: #f1f1f1;
-  --text-muted: #a1a1aa;
-  --text-dim: #71717a;
+  --text-primary: #f8fafc;
+  --text-muted: #cbd5e1;
+  --text-dim: #94a3b8;
 
-  --shape-color: 254, 65, 65;
+  --shape-color: 168, 85, 247;
 }
 
 [data-theme='light'] {
-  --bg-void: #ffffff;
-  --bg-deep: #f8fafc;
-  --bg-surface: #ffffff;
-  --bg-glass: rgba(255, 255, 255, 0.8);
+  --bg-void: #030014;
+  --bg-deep: #0a0515;
+  --bg-surface: rgba(255, 255, 255, 0.02);
+  --bg-glass: rgba(5, 5, 10, 0.7);
 
-  --accent-primary: #1e293b;
-  --accent-secondary: #334155;
-  --accent-muted: #475569;
+  --accent-primary: #a855f7;
+  --accent-secondary: #06b6d4;
+  --accent-muted: #d8b4fe;
   
-  --text-primary: #0f172a;
-  --text-muted: #475569;
-  --text-dim: #64748b;
+  --text-primary: #f8fafc;
+  --text-muted: #cbd5e1;
+  --text-dim: #94a3b8;
 
-  --border-light: rgba(0, 0, 0, 0.1);
+  --border-light: rgba(255, 255, 255, 0.1);
 
-  --shape-color: 0, 0, 0;
+  --shape-color: 168, 85, 247;
 }
 
 @theme inline {
@@ -75,19 +75,28 @@
   --color-accent-muted: var(--accent-muted);
 }
 
-.bg-mograph-theme {
-  background: 
-    radial-gradient(120% 120% at 50% 10%, rgba(30, 41, 59, 0.03) 0%, transparent 50%),
-    linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-void) 100%);
-  background-attachment: fixed;
-  color: var(--text-primary);
-  transition: background 0.8s ease, color 0.8s ease;
+@keyframes gradient-bg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
+.bg-mograph-theme {
+  background: linear-gradient(-45deg, #030014, #150a2b, #001220, #180524, #010203);
+  background-size: 400% 400%;
+  animation: gradient-bg 15s ease infinite;
+  background-attachment: fixed;
+  color: white;
+  min-height: 100vh;
+}
+
+/* Dark mode handles are no longer needed as the site is always dark gradient, but we'll keep the selector just in case */
+/* Dark mode handles are no longer needed as the site is always dark gradient, but we'll keep the selector just in case */
 [data-theme='dark'] .bg-mograph-theme {
-  background:
-    radial-gradient(120% 120% at 50% 10%, rgba(254, 65, 65, 0.04) 0%, transparent 50%),
-    linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-void) 100%);
+  background: linear-gradient(-45deg, #030014, #150a2b, #001220, #180524, #010203);
+  background-size: 400% 400%;
+  animation: gradient-bg 15s ease infinite;
+  background-attachment: fixed;
 }
 
 /* ===== BASE ===== */
@@ -153,10 +162,11 @@ input, textarea, label {
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(15, 15, 35, 0.85);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 15px 40px rgba(100, 50, 200, 0.25), 0 5px 20px rgba(168, 85, 247, 0.15);
   transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -167,8 +177,8 @@ input, textarea, label {
 }
 
 .glass-card:hover {
-  border-color: rgba(0, 0, 0, 0.1);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04), inset 0 0 20px rgba(0, 0, 0, 0.01);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(168, 85, 247, 0.05);
   transform: translateY(-5px);
 }
 
@@ -229,9 +239,9 @@ input, textarea, label {
 }
 
 .btn-mograph:hover {
-  background: #000000;
+  background: #3a7bd5;
   transform: translateY(-3px);
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 12px 35px rgba(74, 144, 226, 0.3), 0 4px 12px rgba(74, 144, 226, 0.15);
 }
 
 [data-theme='dark'] .btn-mograph {
@@ -273,8 +283,8 @@ input, textarea, label {
 /* ===== MESH GRADIENT BG ===== */
 .mesh-bg {
   background:
-    radial-gradient(ellipse 80% 60% at 20% 30%, rgba(30, 41, 59, 0.02) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 50% at 80% 70%, rgba(30, 41, 59, 0.02) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 60% at 20% 30%, rgba(74, 144, 226, 0.03) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 70%, rgba(74, 144, 226, 0.03) 0%, transparent 60%),
     var(--bg-void);
 }
 
@@ -408,7 +418,7 @@ input, textarea, label {
 
 /* ===== SELECTION ===== */
 ::selection {
-  background: rgba(30, 41, 59, 0.1);
+  background: rgba(74, 144, 226, 0.15);
   color: var(--accent-primary);
 }
 
@@ -417,70 +427,30 @@ input, textarea, label {
   color: #ff1a1a;
 }
 
-/* ===== DARK MODE UTILITY OVERRIDES ===== */
-[data-theme='dark'] .text-black {
-  color: #f1f1f1 !important;
-}
-[data-theme='dark'] .text-slate-800 {
-  color: #e4e4e7 !important;
-}
-[data-theme='dark'] .text-slate-700 {
-  color: #d4d4d8 !important;
-}
-[data-theme='dark'] .text-slate-600 {
-  color: #a1a1aa !important;
-}
-[data-theme='dark'] .text-slate-500 {
-  color: #71717a !important;
-}
-[data-theme='dark'] .text-slate-400 {
-  color: #52525b !important;
-}
-[data-theme='dark'] .bg-white {
-  background-color: var(--bg-void) !important;
-}
-[data-theme='dark'] .bg-white\/60,
-[data-theme='dark'] .bg-white\/70,
-[data-theme='dark'] .bg-white\/80,
-[data-theme='dark'] .bg-white\/90 {
-  background-color: rgba(20, 20, 20, 0.85) !important;
-}
-[data-theme='dark'] .bg-white\/40 {
-  background-color: rgba(30, 30, 30, 0.5) !important;
-}
-[data-theme='dark'] .bg-white\/20 {
-  background-color: rgba(30, 30, 30, 0.3) !important;
-}
-[data-theme='dark'] .bg-slate-100 {
-  background-color: #2a2a2a !important;
-}
-[data-theme='dark'] .bg-slate-100\/50 {
-  background-color: rgba(40, 40, 40, 0.5) !important;
-}
-[data-theme='dark'] .bg-slate-50 {
-  background-color: #1e1e1e !important;
-}
-[data-theme='dark'] .border-black\/\[0\.05\] {
-  border-color: rgba(255, 255, 255, 0.06) !important;
-}
-[data-theme='dark'] .border-black\/\[0\.03\] {
-  border-color: rgba(255, 255, 255, 0.04) !important;
-}
-[data-theme='dark'] .border-black\/\[0\.1\] {
-  border-color: rgba(255, 255, 255, 0.1) !important;
-}
-[data-theme='dark'] .border-b.border-black\/\[0\.05\] {
-  border-color: rgba(255, 255, 255, 0.06) !important;
-}
-[data-theme='dark'] .from-white {
-  --tw-gradient-from: var(--bg-void) !important;
-}
-[data-theme='dark'] .shadow-md {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(255, 20, 20, 0.1) !important;
-}
-[data-theme='dark'] .placeholder-slate-300::placeholder {
-  color: #52525b !important;
-}
+/* ===== UTILITY OVERRIDES FOR DARK THEME ===== */
+.text-black { color: #f1f1f1 !important; }
+.text-slate-800 { color: #e4e4e7 !important; }
+.text-slate-700 { color: #d4d4d8 !important; }
+.text-slate-600 { color: #a1a1aa !important; }
+.text-slate-500 { color: #71717a !important; }
+.text-slate-400 { color: #52525b !important; }
+.bg-white { background-color: var(--bg-void) !important; }
+.bg-white\/60,
+.bg-white\/70,
+.bg-white\/80,
+.bg-white\/90 { background-color: rgba(20, 20, 40, 0.6) !important; }
+.bg-white\/40 { background-color: rgba(30, 30, 50, 0.5) !important; }
+.bg-white\/20 { background-color: rgba(30, 30, 50, 0.3) !important; }
+.bg-slate-100 { background-color: rgba(255, 255, 255, 0.05) !important; }
+.bg-slate-100\/50 { background-color: rgba(255, 255, 255, 0.03) !important; }
+.bg-slate-50 { background-color: rgba(255, 255, 255, 0.02) !important; }
+.border-black\/\[0\.05\] { border-color: rgba(255, 255, 255, 0.06) !important; }
+.border-black\/\[0\.03\] { border-color: rgba(255, 255, 255, 0.04) !important; }
+.border-black\/\[0\.1\] { border-color: rgba(255, 255, 255, 0.1) !important; }
+.border-b\.border-black\/\[0\.05\] { border-color: rgba(255, 255, 255, 0.06) !important; }
+.from-white { --tw-gradient-from: var(--bg-void) !important; }
+.shadow-md { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.2) !important; }
+.placeholder-slate-300::placeholder { color: #52525b !important; }
 
 /* ===== SOCIAL ICON BUTTONS ===== */
 .social-icon-btn:hover {
@@ -488,11 +458,9 @@ input, textarea, label {
 }
 
 [data-theme='dark'] .social-icon-btn {
-  background: rgba(255, 255, 255, 0.06) !important;
-  border-color: rgba(255, 255, 255, 0.08) !important;
+  /* Using inline brand color background now */
 }
 
 [data-theme='dark'] .social-icon-btn:hover {
-  box-shadow: 0 6px 20px rgba(255, 20, 20, 0.15);
-  background: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 6px 20px rgba(168, 85, 247, 0.15); /* Soft purple neon glow instead of white/red */
 }

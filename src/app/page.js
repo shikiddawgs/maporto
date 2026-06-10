@@ -25,16 +25,15 @@ export default function Home() {
         {/* Divider */}
         <div className="mograph-divider mx-6 max-w-5xl mx-auto w-full opacity-40" />
 
-        <Portfolio />
-
-        {/* Divider */}
-        <div className="mograph-divider mx-6 max-w-5xl mx-auto w-full opacity-40" />
-
         <AboutSkills />
 
         {/* Divider */}
         <div className="mograph-divider mx-6 max-w-5xl mx-auto w-full opacity-40" />
 
+        <Portfolio />
+
+        {/* Divider */}
+        <div className="mograph-divider mx-6 max-w-5xl mx-auto w-full opacity-40" />
 
         <Contact />
 
