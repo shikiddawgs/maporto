@@ -146,10 +146,23 @@ export default function Portfolio() {
   }, []);
 
   return (
-    <section id="works" ref={sectionRef} className="relative z-10 py-28 px-6">
-      <div className="max-w-5xl mx-auto">
-        {/* Store Header — Section Style */}
-        <motion.div
+    <section id="works" ref={sectionRef} className="relative z-10 overflow-hidden">
+      {/* HEADER SECTION WITH BACKGROUND */}
+      <div className="relative pt-28 pb-4 w-full">
+        {/* Background Image */}
+        <div className="absolute inset-0 z-[-1]">
+          <img 
+            src="/shop-bg.png" 
+            alt="Shop Background" 
+            className="w-full h-full object-cover opacity-30"
+            style={{ maskImage: "linear-gradient(to bottom, black 50%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, black 50%, transparent 100%)" }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0c0c14]/60 to-[#0c0c14]"></div>
+        </div>
+
+        <div className="max-w-5xl mx-auto px-6">
+          {/* Store Header — Section Style */}
+          <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
@@ -244,7 +257,10 @@ export default function Portfolio() {
             </motion.div>
           </div>
         </motion.div>
+      </div>
+    </div>
 
+    <div className="max-w-5xl mx-auto px-6 pb-28">
         {/* Divider */}
         <div className="w-full h-px bg-white/10 mb-10" />
 
