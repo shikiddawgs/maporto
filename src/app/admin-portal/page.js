@@ -466,13 +466,13 @@ export default function AdminPortal() {
                   {/* Cara Beli / Cara Order */}
                   <div>
                     <label className="block text-sm font-semibold text-slate-300 mb-2">Cara Beli / Cara Order</label>
-                    <textarea data-lenis-prevent="true" rows="3" value={orderInfo} onChange={e => setOrderInfo(e.target.value)} className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-primary resize-y overflow-y-auto overscroll-contain shadow-sm font-medium" placeholder={"Contoh:\n1. Chat Discord kidoskiee\n2. TF Dana/Gopay\n3. Kirim bukti TF"} />
+                    <textarea data-lenis-prevent="true" rows="3" value={orderInfo} onChange={e => setOrderInfo(e.target.value)} className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-primary resize-y overflow-y-auto overscroll-contain shadow-sm font-medium break-all whitespace-pre-wrap" placeholder={"Contoh:\n1. Chat Discord kidoskiee\n2. TF Dana/Gopay\n3. Kirim bukti TF"} />
                   </div>
 
                   {/* Description — PF Contents */}
                   <div>
                     <label className="block text-sm font-semibold text-slate-300 mb-2">Description / Isi Project File</label>
-                    <textarea data-lenis-prevent="true" required rows="5" value={description} onChange={e => setDescription(e.target.value)} className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-primary resize-y overflow-y-auto overscroll-contain shadow-sm font-medium" placeholder={"Contoh:\n✅ .aep Project File\n✅ Color Correction (CC) Settings\n✅ SFX & Overlays\n✅ Font pack\n\nSoftware: After Effects 2021\nPlugins: Sapphire, BCC, DeepGlow"} />
+                    <textarea data-lenis-prevent="true" required rows="5" value={description} onChange={e => setDescription(e.target.value)} className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-primary resize-y overflow-y-auto overscroll-contain shadow-sm font-medium break-all whitespace-pre-wrap" placeholder={"Contoh:\n✅ .aep Project File\n✅ Color Correction (CC) Settings\n✅ SFX & Overlays\n✅ Font pack\n\nSoftware: After Effects 2021\nPlugins: Sapphire, BCC, DeepGlow"} />
                   </div>
                 </div>
 
@@ -522,11 +522,11 @@ export default function AdminPortal() {
                         </div>
                         <div>
                           <label className="block text-xs font-bold text-slate-400 mb-1">Cara Beli / Cara Order</label>
-                          <textarea data-lenis-prevent="true" rows="3" value={editData.orderInfo || ""} onChange={e => setEditData(d => ({ ...d, orderInfo: e.target.value }))} className="w-full bg-black/60 border border-white/10 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-accent-primary shadow-sm text-white resize-y overflow-y-auto overscroll-contain" />
+                          <textarea data-lenis-prevent="true" rows="3" value={editData.orderInfo || ""} onChange={e => setEditData(d => ({ ...d, orderInfo: e.target.value }))} className="w-full bg-black/60 border border-white/10 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-accent-primary shadow-sm text-white resize-y overflow-y-auto overscroll-contain break-all whitespace-pre-wrap" />
                         </div>
                         <div>
                           <label className="block text-xs font-bold text-slate-400 mb-1">Description / Isi Project File</label>
-                          <textarea data-lenis-prevent="true" rows="5" value={editData.description} onChange={e => setEditData(d => ({ ...d, description: e.target.value }))} className="w-full bg-black/60 border border-white/10 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-accent-primary shadow-sm text-white resize-y overflow-y-auto overscroll-contain" />
+                          <textarea data-lenis-prevent="true" rows="5" value={editData.description} onChange={e => setEditData(d => ({ ...d, description: e.target.value }))} className="w-full bg-black/60 border border-white/10 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-accent-primary shadow-sm text-white resize-y overflow-y-auto overscroll-contain break-all whitespace-pre-wrap" />
                         </div>
                         <div className="flex gap-2 pt-1">
                           <button onClick={() => handleEdit(p.id)} className="px-4 py-2 bg-accent-primary hover:bg-accent-secondary text-white rounded-lg text-xs font-semibold shadow-md cursor-pointer transition-all">Save Changes</button>

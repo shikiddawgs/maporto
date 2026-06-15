@@ -402,12 +402,28 @@ export default function Portfolio() {
                           Beli Sekarang
                         </a>
 
+                        {/* How to Buy / Cara Beli */}
+                        {selectedProject.orderInfo && (
+                          <div>
+                            <p className="text-[10px] font-bold text-white/40 uppercase tracking-wider mb-2">Cara Beli / Cara Order</p>
+                            <div
+                              className="rounded-xl p-4 text-sm text-white/70 whitespace-pre-wrap leading-relaxed font-medium break-words"
+                              style={{
+                                background: "rgba(255,255,255,0.03)",
+                                border: "1px solid rgba(255,255,255,0.06)",
+                              }}
+                            >
+                              {selectedProject.orderInfo}
+                            </div>
+                          </div>
+                        )}
+
                         {/* Description */}
                         {selectedProject.description && (
                           <div>
                             <p className="text-[10px] font-bold text-white/40 uppercase tracking-wider mb-2">Description</p>
                             <div
-                              className="rounded-xl p-4 text-sm text-white/70 whitespace-pre-wrap leading-relaxed font-medium max-h-48 overflow-y-auto"
+                              className="rounded-xl p-4 text-sm text-white/70 whitespace-pre-wrap leading-relaxed font-medium max-h-48 overflow-y-auto break-words"
                               style={{
                                 background: "rgba(255,255,255,0.03)",
                                 border: "1px solid rgba(255,255,255,0.06)",
