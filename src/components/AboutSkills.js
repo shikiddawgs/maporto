@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView, useSpring, useMotionValue, useScroll, useTransform } from "framer-motion";
+import { motion, useInView, useSpring, useMotionValue } from "framer-motion";
 
 const skills = [
   {
@@ -9,108 +9,97 @@ const skills = [
     name: "After Effects",
     level: 92,
     icon: "Ae",
-    iconBg: "#00005c",
+    element: "PSY",
+    iconBg: "#0c0c12",
     iconColor: "#31a8ff",
-    category: "Software",
+    category: "Main Weapon",
   },
   {
     id: "am",
     name: "Alight Motion",
     level: 88,
     icon: "AM",
-    iconBg: "#004d3d",
+    element: "WIND",
+    iconBg: "#0c0c12",
     iconColor: "#00d293",
-    category: "Software",
+    category: "Mobile Rig",
   },
   {
     id: "cc",
     name: "CapCut",
     level: 90,
     icon: "CC",
-    iconBg: "#111111",
+    element: "SLASH",
+    iconBg: "#0c0c12",
     iconColor: "#25f4ee",
-    category: "Software",
+    category: "Quick Strike",
   },
   {
     id: "amv",
     name: "AMV Editing",
     level: 95,
-    icon: "▶",
-    iconBg: "rgba(255, 0, 85, 0.1)",
-    iconColor: "#ff0055",
-    category: "Skill",
+    icon: "★",
+    element: "FIRE",
+    iconBg: "#e60012",
+    iconColor: "#ffffff",
+    category: "All-Out Attack",
   },
   {
     id: "mg",
     name: "Motion Graphics",
     level: 85,
     icon: "◈",
-    iconBg: "rgba(192, 132, 252, 0.4)",
+    element: "ELEC",
+    iconBg: "#0c0c12",
     iconColor: "#c084fc",
-    category: "Skill",
+    category: "Visual Magic",
   },
   {
     id: "vfx",
     name: "Visual Effects",
     level: 80,
     icon: "✦",
-    iconBg: "rgba(245, 158, 11, 0.1)",
+    element: "NUKE",
+    iconBg: "#0c0c12",
     iconColor: "#f59e0b",
-    category: "Skill",
+    category: "Cognitive VFX",
   },
   {
     id: "sapphire",
-    name: "Sapphire",
+    name: "Sapphire FX",
     level: 78,
     icon: "◆",
-    iconBg: "#002b5c",
+    element: "BLESS",
+    iconBg: "#0c0c12",
     iconColor: "#00a3ff",
-    category: "Plugin",
+    category: "Accessory",
   },
   {
     id: "mbl",
-    name: "Magic Bullet Looks",
+    name: "Magic Bullet",
     level: 82,
     icon: "◉",
-    iconBg: "#4a2200",
+    element: "CURSE",
+    iconBg: "#0c0c12",
     iconColor: "#ff8800",
-    category: "Plugin",
+    category: "Color Grading",
   },
   {
     id: "mlbb",
     name: "Mythic Immortal",
     level: 100,
     stars: 232,
+    element: "ALMIGHTY",
+    isTrophy: true,
     iconSize: "w-20 h-20",
-    icon: <img src="/ml-immortal.png" alt="MLBB" className="w-full h-full object-cover rounded-xl" />,
-    iconBg: "#1a0011",
-    iconColor: "#ff0077",
-    category: "Achievement",
+    icon: <img src="/ml-immortal-232.png" alt="Mythic Immortal 232 Stars" className="w-full h-full object-cover" />,
+    iconBg: "#000000",
+    iconColor: "#ffe600",
+    category: "Max Confidant",
   },
 ];
 
-const timeline = [
-  {
-    year: "2020",
-    title: "Started Editing for Fun",
-    desc: "Started making simple AMVs using my phone and basic PC software. Just messing around with clips and music.",
-  },
-  {
-    year: "2022",
-    title: "Trying Out After Effects",
-    desc: "Moved to After Effects. Still super confused by the keyframes and graphs, but trying to learn cool transitions.",
-  },
-  {
-    year: "2023",
-    title: "Exploring Plugins",
-    desc: "Found out about Sapphire and Magic Bullet. Slapping on too many effects but having a lot of fun experimenting.",
-  },
-  {
-    year: "2024",
-    title: "Still Learning",
-    desc: "Still watching a bunch of YouTube tutorials to figure out how motion graphics and VFX actually work.",
-  },
-];
+
 
 function SkillBadge({ skill, index }) {
   const x = useMotionValue(0);
@@ -120,8 +109,8 @@ function SkillBadge({ skill, index }) {
     const rect = e.currentTarget.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
-    x.set((e.clientX - cx) * 0.15);
-    y.set((e.clientY - cy) * 0.15);
+    x.set((e.clientX - cx) * 0.1);
+    y.set((e.clientY - cy) * 0.1);
   };
 
   const handleLeave = () => {
@@ -129,212 +118,140 @@ function SkillBadge({ skill, index }) {
     y.set(0);
   };
 
-  const springX = useSpring(x, { stiffness: 300, damping: 20 });
-  const springY = useSpring(y, { stiffness: 300, damping: 20 });
+  const springX = useSpring(x, { stiffness: 300, damping: 25 });
+  const springY = useSpring(y, { stiffness: 300, damping: 25 });
 
   const ref = useRef(null);
-  const inView = useInView(ref, { once: false, margin: "-60px" });
+  const inView = useInView(ref, { once: false, margin: "-50px" });
+
+  const isSpecial = skill.isTrophy;
 
   return (
     <motion.div
       ref={ref}
       id={`skill-${skill.id}`}
-      initial={{ opacity: 0, y: 40, scale: 0.85 }}
-      animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
+      initial={{ opacity: 0, y: 30, skewX: -6 }}
+      animate={inView ? { opacity: 1, y: 0, skewX: -6 } : {}}
       transition={{
-        duration: 0.5,
-        delay: index * 0.07,
+        duration: 0.45,
+        delay: index * 0.05,
         ease: [0.22, 1, 0.36, 1],
       }}
       onMouseMove={handleMouse}
       onMouseLeave={handleLeave}
-      whileHover={{ 
-        scale: 1.05, 
-        boxShadow: `0 15px 40px ${skill.iconColor}25`,
-        borderColor: `${skill.iconColor}40`
+      whileHover={{
+        scale: 1.05,
+        skewX: -8,
+        y: -6,
       }}
       whileTap={{ scale: 0.98 }}
-      className="glass-card rounded-2xl p-4 flex flex-col items-center text-center cursor-pointer group transition-all duration-300 bg-white/40 shadow-xl"
-      style={{ 
-        x: springX, 
-        y: springY, 
-        boxShadow: `0 8px 30px rgba(0,0,0,0.12), 0 4px 20px ${skill.iconColor}20`,
-        border: `1px solid ${skill.iconColor}10`
+      className={`relative p-4 flex flex-col items-center text-center cursor-pointer transition-all duration-200 border-2 ${
+        isSpecial
+          ? "bg-[#181800] border-[#ffe600] shadow-[5px_5px_0px_#e60012]"
+          : "bg-[#141419] border-white/20 hover:border-[#e60012] shadow-[5px_5px_0px_#000000] hover:shadow-[5px_5px_0px_#e60012]"
+      }`}
+      style={{
+        x: springX,
+        y: springY,
       }}
     >
-      {/* Icon */}
+      {/* Element Affinity Tag (Persona 5 style) */}
+      <div className="absolute top-2 right-2 flex items-center gap-1">
+        <span
+          className={`text-[9px] font-black px-1.5 py-0.5 tracking-wider uppercase border ${
+            isSpecial
+              ? "bg-[#ffe600] text-black border-black"
+              : "bg-black text-[#e60012] border-[#e60012]"
+          }`}
+          style={{ fontFamily: "var(--font-bebas)" }}
+        >
+          {skill.element}
+        </span>
+      </div>
+
+      {/* Icon Badge */}
       <div
-        className={`${skill.iconSize || "w-14 h-14"} rounded-xl flex items-center justify-center mb-3 text-xl font-black transition-all duration-300 group-hover:scale-110`}
+        className={`${skill.iconSize || "w-13 h-13"} mt-2 mb-3 flex items-center justify-center text-xl font-black border-2 border-white/40 shadow-[3px_3px_0px_#000] overflow-hidden`}
         style={{
           background: skill.iconBg,
           color: skill.iconColor,
-          border: `1px solid ${skill.iconColor}30`,
-          boxShadow: `0 0 15px ${skill.iconColor}15`,
         }}
       >
-        {skill.icon}
+        <div className="w-full h-full flex items-center justify-center">
+          {skill.icon}
+        </div>
       </div>
 
-      <p className="font-bold text-xs text-slate-800 mb-1">{skill.name}</p>
+      {/* Skill Name */}
+      <p
+        className="font-black text-sm text-white uppercase tracking-wider mb-0.5 font-p5"
+        style={{ fontSize: "1.25rem" }}
+      >
+        {skill.name}
+      </p>
 
       {/* Category badge */}
-      <span
-        className="text-[9px] tracking-widest uppercase mb-3 font-semibold text-accent-muted opacity-80"
-      >
+      <span className="text-[10px] tracking-widest uppercase font-mono font-bold text-[#ffe600] mb-3">
         {skill.category}
       </span>
 
-      {/* Progress bar */}
-      <div className="w-full h-1.5 rounded-full bg-black/5 overflow-hidden">
+      {/* Persona HP/SP Style Progress Gauge */}
+      <div className="w-full h-2.5 bg-black border border-white/40 relative overflow-hidden">
         <motion.div
           initial={{ width: 0 }}
           animate={inView ? { width: `${skill.level}%` } : { width: 0 }}
-          transition={{ duration: 1, delay: index * 0.07 + 0.3, ease: "easeOut" }}
-          className="h-full rounded-full"
-          style={{
-            background: skill.iconColor,
-            opacity: 0.8
-          }}
+          transition={{ duration: 0.9, delay: index * 0.05 + 0.2, ease: "easeOut" }}
+          className={`h-full ${isSpecial ? "bg-[#ffe600]" : "bg-[#e60012]"}`}
         />
       </div>
-      <p
-        className="text-[10px] font-mono mt-1.5"
-        style={{ color: skill.iconColor, opacity: 0.8 }}
-      >
-        {skill.stars ? `${skill.stars} Stars` : `${skill.level}%`}
-      </p>
+
+      <div className="w-full flex justify-between items-center text-[10px] font-mono mt-1 text-white/70 font-bold">
+        <span>RANK</span>
+        <span style={{ color: isSpecial ? "#ffe600" : "#ff4d5a" }}>
+          {skill.stars ? `${skill.stars} STARS ★` : `${skill.level} / 100`}
+        </span>
+      </div>
     </motion.div>
   );
 }
 
 export default function AboutSkills() {
   const sectionRef = useRef(null);
-  const timelineRef = useRef(null);
-  const inView = useInView(sectionRef, { once: false, margin: "-80px" });
-
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ["start end", "end end"]
-  });
-
-  const scaleY = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001
-  });
+  const inView = useInView(sectionRef, { once: false, margin: "-60px" });
 
   return (
-    <section id="skills" ref={sectionRef} className="relative z-10 py-28 px-6">
+    <section id="skills" ref={sectionRef} className="relative z-10 py-24 px-6 overflow-hidden">
       <div className="max-w-6xl mx-auto">
-        {/* Header */}
+
+        {/* ── Section Header ── */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-20"
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16"
         >
-          <p className="section-label mb-3">✦ Expertise ✦</p>
+          <div className="inline-block mb-3">
+            <span className="section-label">★ ARSENAL &amp; CONFIDANT ★</span>
+          </div>
+
           <h2
-            className="text-4xl sm:text-5xl font-black text-black mograph-title-shadow mb-4"
-            style={{ fontFamily: "var(--font-outfit), sans-serif" }}
+            className="text-4xl sm:text-6xl font-black text-white italic tracking-wider -skew-x-12 uppercase drop-shadow-[3px_3px_0px_#e60012] mb-3 font-p5"
           >
-            Skills &amp; Experience
+            SKILLSET &amp; COGNITIVE STATS
           </h2>
-          <div className="mograph-divider w-32 mx-auto mb-6" />
-          <p className="text-slate-500 max-w-md mx-auto text-sm leading-relaxed font-medium">
-            Tools and disciplines I&apos;ve honed over 3+ years of creative work.
+
+          <div className="w-32 h-1 bg-[#e60012] mx-auto mb-4 -skew-x-12" />
+
+          <p className="text-white/70 max-w-lg mx-auto text-sm sm:text-base font-medium">
+            Combat disciplines, software mastery, and editing arsenals tuned for maximum cinematic impact.
           </p>
         </motion.div>
 
-        {/* Skills Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 mb-24">
+        {/* ── Skills Grid ── */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
           {skills.map((skill, i) => (
             <SkillBadge key={skill.id} skill={skill} index={i} />
           ))}
-        </div>
-
-        {/* Timeline */}
-        <div id="journey" className="scroll-mt-24">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.3 }}
-          className="text-center mb-12"
-        >
-          <p className="section-label mb-3">✦ Journey ✦</p>
-          <h3
-            className="text-3xl font-black text-slate-800"
-            style={{ fontFamily: "var(--font-outfit), sans-serif" }}
-          >
-            My Timeline
-          </h3>
-        </motion.div>
-
-        <div className="relative" ref={timelineRef}>
-          {/* Background line */}
-          <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-1 -translate-x-1/2 rounded-full" style={{ background: 'var(--accent-tint)' }} />
-          
-          {/* Animated Progress line */}
-          <motion.div 
-            className="hidden md:block absolute left-1/2 top-0 bottom-0 w-1 -translate-x-1/2 origin-top rounded-full z-10"
-            style={{ scaleY, background: 'var(--accent-primary)' }}
-          />
-
-          <div className="flex flex-col gap-8">
-            {timeline.map((item, i) => {
-              const isLeft = i % 2 === 0;
-              return (
-                <motion.div
-                  key={item.year}
-                  initial={{ opacity: 0, x: isLeft ? -60 : 60 }}
-                  animate={inView ? { opacity: 1, x: 0 } : {}}
-                  transition={{
-                    duration: 0.7,
-                    delay: 0.4 + i * 0.15,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className={`md:flex items-center gap-8 ${
-                    isLeft ? "" : "md:flex-row-reverse"
-                  }`}
-                >
-                  <div className="md:w-1/2">
-                    <div
-                      className={`glass rounded-2xl p-6 border transition-all duration-300 hover:scale-[1.01] hover:shadow-md ${
-                        isLeft ? "md:text-right" : "md:text-left"
-                      }`}
-                      style={{ borderColor: `rgba(0, 0, 0, 0.05)`, boxShadow: "0 8px 24px rgba(0, 0, 0, 0.08)" }}
-                    >
-                      <span
-                        className="text-sm font-mono font-bold mb-2 block"
-                        style={{ color: 'var(--accent-primary)' }}
-                      >
-                        {item.year}
-                      </span>
-                      <h4 className="font-bold text-lg text-slate-800 mb-2">
-                        {item.title}
-                      </h4>
-                      <p className="text-slate-500 text-sm leading-relaxed font-medium">
-                        {item.desc}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Center dot */}
-                  <div className="hidden md:flex w-5 h-5 rounded-full items-center justify-center flex-shrink-0 z-10"
-                    style={{
-                      background: 'var(--accent-primary)',
-                      boxShadow: `0 0 12px var(--accent-primary), 0 0 24px color-mix(in srgb, var(--accent-primary) 40%, transparent)`,
-                    }}
-                  >
-                    <div className="w-2 h-2 rounded-full bg-white" />
-                  </div>
-
-                  <div className="md:w-1/2" />
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
         </div>
       </div>
     </section>

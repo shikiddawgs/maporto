@@ -3,11 +3,11 @@
 import { useRef, useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, useInView, AnimatePresence, useMotionValue, useSpring } from "framer-motion";
-import { X, ExternalLink } from "lucide-react";
+import { X, ExternalLink, Flame } from "lucide-react";
 
 // Format price as IDR
 function formatPrice(price) {
-  if (!price || price <= 0) return "Free";
+  if (!price || price <= 0) return "FREE REWARD";
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
     currency: "IDR",
@@ -18,7 +18,7 @@ function formatPrice(price) {
 
 function ProjectCard({ item, index, onOpenDetail }) {
   const cardRef = useRef(null);
-  const inView = useInView(cardRef, { once: false, margin: "-80px" });
+  const inView = useInView(cardRef, { once: false, margin: "-50px" });
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -27,8 +27,8 @@ function ProjectCard({ item, index, onOpenDetail }) {
     const rect = e.currentTarget.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
-    x.set((e.clientX - cx) * 0.05);
-    y.set((e.clientY - cy) * 0.05);
+    x.set((e.clientX - cx) * 0.06);
+    y.set((e.clientY - cy) * 0.06);
   };
 
   const handleLeave = () => {
@@ -36,18 +36,18 @@ function ProjectCard({ item, index, onOpenDetail }) {
     y.set(0);
   };
 
-  const springX = useSpring(x, { stiffness: 300, damping: 30 });
-  const springY = useSpring(y, { stiffness: 300, damping: 30 });
+  const springX = useSpring(x, { stiffness: 300, damping: 25 });
+  const springY = useSpring(y, { stiffness: 300, damping: 25 });
 
   const variants = {
-    hidden: { opacity: 0, y: 60, scale: 0.94 },
+    hidden: { opacity: 0, y: 50, scale: 0.95 },
     visible: {
       opacity: 1,
       y: 0,
       scale: 1,
       transition: {
-        duration: 0.6,
-        delay: (index % 4) * 0.1,
+        duration: 0.5,
+        delay: (index % 4) * 0.08,
         ease: [0.22, 1, 0.36, 1],
       },
     },
@@ -62,40 +62,80 @@ function ProjectCard({ item, index, onOpenDetail }) {
       onClick={() => onOpenDetail(item)}
       onMouseMove={handleMouse}
       onMouseLeave={handleLeave}
-      whileHover={{ 
-        scale: 1.03,
-        boxShadow: "0 20px 50px rgba(0, 242, 254, 0.5), 0 0 20px rgba(0, 242, 254, 0.4)"
+      whileHover={{
+        scale: 1.04,
+        skewX: -4,
+        y: -6,
       }}
       whileTap={{ scale: 0.98 }}
-      className="group relative rounded-xl overflow-hidden cursor-pointer transition-colors duration-300"
+      className="group relative cursor-pointer -skew-x-3 transition-all duration-200 border-2 border-white/20 hover:border-[#e60012] bg-[#141419] overflow-hidden"
       id={`project-card-${item.id}`}
       style={{
-        background: "#ffffff",
-        boxShadow: "0 2px 12px rgba(0,0,0,0.08)",
+        boxShadow: "6px 6px 0px #000000",
         x: springX,
         y: springY,
       }}
     >
-      {/* Thumbnail — 1:1 square */}
-      <div className="relative w-full" style={{ paddingBottom: "100%" }}>
-        <div className="absolute inset-0 bg-gray-100">
+      {/* Top red danger accent line */}
+      <div className="h-1.5 w-full bg-[#e60012]" />
+
+      {/* Thumbnail */}
+      <div className="relative w-full overflow-hidden" style={{ paddingBottom: "100%" }}>
+        <div className="absolute inset-0 bg-[#0c0c0e]">
           <img
             src={item.thumbnailUrl || item.url}
             alt={item.title}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
           />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity" />
+        </div>
+
+        {/* Target Dossier badge */}
+        <div className="absolute top-2 left-2 z-10">
+          <span
+            className="px-2 py-0.5 bg-black/90 text-[#ffe600] text-[10px] font-black uppercase tracking-wider -skew-x-12 border border-[#e60012] shadow-[2px_2px_0px_#000]"
+            style={{ fontFamily: "var(--font-bebas)" }}
+          >
+            TARGET #{String(index + 1).padStart(2, "0")}
+          </span>
+        </div>
+
+        {/* Click to inspect overlay */}
+        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-black/40">
+          <span
+            className="px-3 py-1 bg-[#e60012] text-white font-black text-xs uppercase tracking-widest -skew-x-12 border border-black shadow-[3px_3px_0px_#ffffff]"
+            style={{ fontFamily: "var(--font-bebas)" }}
+          >
+            ★ ALL-OUT ATTACK ★
+          </span>
         </div>
       </div>
 
       {/* Card Info */}
-      <div className="px-3 py-3">
-        <p className="font-semibold text-xs sm:text-sm text-gray-800 leading-snug mb-1 line-clamp-2">{item.title}</p>
+      <div className="p-3.5 bg-[#141419] flex flex-col justify-between">
         <p
-          className="text-xs sm:text-sm font-bold"
-          style={{ color: item.price && item.price > 0 ? "#16a34a" : "#9ca3af" }}
+          className="font-black text-sm text-white leading-snug mb-2 line-clamp-2 uppercase italic tracking-wide group-hover:text-[#ffe600] transition-colors font-p5"
+          style={{ fontSize: "1.25rem" }}
         >
-          {formatPrice(item.price)}
+          {item.title}
         </p>
+
+        <div className="flex items-center justify-between mt-1">
+          <span
+            className="text-xs font-mono font-black px-2 py-0.5 -skew-x-6 border"
+            style={{
+              background: item.price && item.price > 0 ? "#ffe600" : "#24242e",
+              color: item.price && item.price > 0 ? "#000000" : "#ffffff",
+              borderColor: item.price && item.price > 0 ? "#000000" : "rgba(255,255,255,0.2)",
+            }}
+          >
+            {formatPrice(item.price)}
+          </span>
+
+          <span className="text-[#e60012] font-black text-xs group-hover:translate-x-1 transition-transform">
+            ➔
+          </span>
+        </div>
       </div>
     </motion.div>
   );
@@ -146,137 +186,54 @@ export default function Portfolio() {
   }, []);
 
   return (
-    <section id="works" ref={sectionRef} className="relative z-10 overflow-hidden">
-      {/* HEADER SECTION WITH BACKGROUND */}
-      <div className="relative pt-28 pb-4 w-full">
-        {/* Background Image */}
-        <div className="absolute inset-0 z-[-1]">
-          <img 
-            src="/shop-bg.png" 
-            alt="Shop Background" 
-            className="w-full h-full object-cover opacity-30"
-            style={{ maskImage: "linear-gradient(to bottom, black 50%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, black 50%, transparent 100%)" }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0c0c14]/60 to-[#0c0c14]"></div>
-        </div>
+    <section id="works" ref={sectionRef} className="relative z-10 overflow-hidden py-20">
+      {/* Background Ambience */}
+      <div className="absolute inset-0 pointer-events-none p5-halftone opacity-20" />
 
-        <div className="max-w-5xl mx-auto px-6">
-          {/* Store Header — Section Style */}
-          <motion.div
-          initial={{ opacity: 0, y: 40 }}
+      <div className="max-w-6xl mx-auto px-6">
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-12"
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16 relative"
         >
-          <motion.p
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={inView ? { opacity: 1, scale: 1 } : {}}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="section-label mb-3"
-          >
-            ✦ SHOP ✦
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-4xl sm:text-5xl font-black text-white drop-shadow-md mb-4"
-            style={{ fontFamily: "var(--font-outfit), sans-serif" }}
-          >
-            Project
-          </motion.h2>
-          <motion.div
-            initial={{ width: 0 }}
-            animate={inView ? { width: 128 } : {}}
-            transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-            className="mograph-divider mx-auto mb-8"
-          />
-
-          {/* Profile Avatar */}
-          <motion.div
-            initial={{ scale: 0, rotate: -90, opacity: 0 }}
-            animate={inView ? { scale: 1, rotate: 0, opacity: 1 } : {}}
-            transition={{ duration: 0.6, delay: 0.4, type: "spring", stiffness: 200, damping: 15 }}
-            className="mx-auto mb-4"
-          >
-            <div
-              className="w-20 h-20 mx-auto rounded-full overflow-hidden border-2 shadow-lg"
-              style={{
-                borderColor: "rgba(255,255,255,0.15)",
-                boxShadow: "0 4px 20px rgba(0,0,0,0.3)",
-              }}
-            >
-              <img src="/profile.png" alt="KID" className="w-full h-full object-cover" />
-            </div>
-          </motion.div>
-
-          {/* Name — per-character reveal */}
-          <div className="overflow-hidden mb-1 flex justify-center">
-            <motion.div
-              initial={{ y: "100%" }}
-              animate={inView ? { y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <h2
-                className="text-2xl font-black text-white flex drop-shadow-md"
-                style={{ fontFamily: "var(--font-outfit), sans-serif" }}
-              >
-                {"KID".split("").map((char, i) => (
-                  <motion.span
-                    key={i}
-                    initial={{ y: 30, opacity: 0 }}
-                    animate={inView ? { y: 0, opacity: 1 } : {}}
-                    transition={{ duration: 0.4, delay: 0.6 + i * 0.05, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    {char}
-                  </motion.span>
-                ))}
-              </h2>
-            </motion.div>
+          <div className="inline-block mb-3">
+            <span className="section-label">★ MISSION DOSSIER &amp; STORE ★</span>
           </div>
 
-          {/* Subtitle — per-character reveal */}
-          <div className="overflow-hidden flex justify-center">
-            <motion.div
-              initial={{ y: "100%" }}
-              animate={inView ? { y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <p className="text-slate-400 text-sm font-medium flex">
-                {"Welcome To My Store".split("").map((char, i) => (
-                  <motion.span
-                    key={`w-${i}`}
-                    initial={{ y: 20, opacity: 0 }}
-                    animate={inView ? { y: 0, opacity: 1 } : {}}
-                    transition={{ duration: 0.3, delay: 0.85 + i * 0.02, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    {char === " " ? "\u00A0" : char}
-                  </motion.span>
-                ))}
-              </p>
-            </motion.div>
+          <h2
+            className="text-4xl sm:text-6xl font-black text-white italic tracking-wider -skew-x-12 uppercase drop-shadow-[3px_3px_0px_#e60012] mb-3 font-p5"
+          >
+            TARGET ARCHIVE // PROJECTS
+          </h2>
+
+          <div className="w-36 h-1 bg-[#e60012] mx-auto mb-4 -skew-x-12" />
+
+          {/* Subtitle / Calling Card Vibe */}
+          <div className="inline-block bg-[#141419] px-6 py-2 border border-white/20 -skew-x-6 shadow-[4px_4px_0px_#000]">
+            <p className="text-white/80 text-xs sm:text-sm font-medium tracking-wide skew-x-6">
+              Official catalog of cinematic AMVs, client commissions &amp; motion graphics projects.
+            </p>
           </div>
         </motion.div>
-      </div>
-    </div>
 
-    <div className="max-w-5xl mx-auto px-6 pb-28">
-        {/* Divider */}
-        <div className="w-full h-px bg-white/10 mb-10" />
-
-        {/* Grid */}
+        {/* Grid of Projects */}
         {videos.length === 0 ? (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-center py-20"
+            className="text-center py-20 bg-[#141419] border-2 border-white/20 -skew-x-6 p-8 shadow-[6px_6px_0px_#000]"
           >
-            <p className="text-slate-400 text-sm font-medium">
-              {loading ? "Loading projects..." : "No projects yet."}
+            <p
+              className="text-[#ffe600] text-xl font-black uppercase italic tracking-wider"
+              style={{ fontFamily: "var(--font-bebas)" }}
+            >
+              {loading ? "SEARCHING FOR TARGETS..." : "NO TARGETS DETECTED."}
             </p>
           </motion.div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
             {videos.map((item, index) => (
               <ProjectCard
                 key={item.id}
@@ -288,7 +245,7 @@ export default function Portfolio() {
           </div>
         )}
 
-        {/* Detail Modal — via portal */}
+        {/* Persona 5 Detail Modal */}
         {typeof document !== "undefined" &&
           createPortal(
             <AnimatePresence>
@@ -297,61 +254,64 @@ export default function Portfolio() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.25 }}
+                  transition={{ duration: 0.2 }}
                   className="fixed inset-0 z-[9999] flex items-center justify-center p-4"
                   style={{ touchAction: "none" }}
                   onWheel={(e) => e.stopPropagation()}
                   onClick={() => setSelectedProject(null)}
                 >
                   {/* Backdrop */}
-                  <div className="absolute inset-0 bg-black/85 backdrop-blur-sm" />
+                  <div className="absolute inset-0 bg-black/90 backdrop-blur-md" />
 
                   {/* Modal Window */}
                   <motion.div
-                    initial={{ scale: 0.9, opacity: 0, y: 30 }}
+                    initial={{ scale: 0.9, opacity: 0, y: 20 }}
                     animate={{ scale: 1, opacity: 1, y: 0 }}
-                    exit={{ scale: 0.9, opacity: 0, y: 30 }}
-                    transition={{ type: "spring", stiffness: 350, damping: 30 }}
-                    className="relative z-10 w-full max-w-4xl max-h-[90vh] rounded-2xl overflow-hidden flex flex-col md:flex-row"
-                    style={{
-                      boxShadow: "0 25px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.08)",
-                      background: "#0c0c14",
-                    }}
+                    exit={{ scale: 0.9, opacity: 0, y: 20 }}
+                    transition={{ type: "spring", stiffness: 350, damping: 28 }}
+                    className="relative z-10 w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col md:flex-row bg-[#0e0e12] border-3 border-[#e60012] shadow-[10px_10px_0px_#000000]"
                     onClick={(e) => e.stopPropagation()}
                   >
-                    {/* Left: Image */}
-                    <div className="md:w-1/2 relative bg-black flex-shrink-0">
-                      <div className="relative w-full h-64 md:h-full md:min-h-[500px]">
+                    {/* Left: Thumbnail & Visual Preview */}
+                    <div className="md:w-1/2 relative bg-black flex-shrink-0 border-b-2 md:border-b-0 md:border-r-2 border-white/20">
+                      <div className="relative w-full h-64 md:h-full md:min-h-[480px]">
                         <img
                           src={selectedProject.thumbnailUrl || selectedProject.url}
                           alt={selectedProject.title}
                           className="w-full h-full object-cover"
                         />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60" />
+
+                        {/* Slanted stamp */}
+                        <div className="absolute top-4 left-4">
+                          <span
+                            className="bg-[#e60012] text-white text-xs font-black uppercase px-3 py-1 -skew-x-12 border border-black shadow-[3px_3px_0px_#fff]"
+                            style={{ fontFamily: "var(--font-bebas)" }}
+                          >
+                            ★ CONFIRMED TARGET ★
+                          </span>
+                        </div>
                       </div>
                     </div>
 
-                    {/* Right: Info */}
-                    <div className="md:w-1/2 flex flex-col overflow-y-auto">
-                      {/* Title bar with close */}
-                      <div
-                        className="flex items-center justify-between px-6 py-4 border-b border-white/[0.06] shrink-0"
-                        style={{ background: "rgba(15,15,25,0.98)" }}
-                      >
-                        <div className="flex items-center gap-2 min-w-0">
-                          <div className="flex items-center gap-1.5">
-                            <button
-                              onClick={() => setSelectedProject(null)}
-                              className="w-3 h-3 rounded-full bg-[#ff5f57] hover:bg-[#ff3b30] transition-colors cursor-pointer"
-                            />
-                            <div className="w-3 h-3 rounded-full bg-[#febc2e]" />
-                            <div className="w-3 h-3 rounded-full bg-[#28c840]" />
-                          </div>
+                    {/* Right: Dossier & Actions */}
+                    <div className="md:w-1/2 flex flex-col overflow-y-auto bg-[#121218]">
+                      {/* Title bar with Persona 5 styling */}
+                      <div className="flex items-center justify-between px-6 py-4 bg-black border-b-2 border-[#e60012] shrink-0">
+                        <div className="flex items-center gap-2">
+                          <span className="w-2.5 h-2.5 bg-[#ffe600] animate-pulse" />
+                          <span
+                            className="text-xs font-black text-white uppercase tracking-widest"
+                            style={{ fontFamily: "var(--font-bebas)" }}
+                          >
+                            MISSION BRIEFING
+                          </span>
                         </div>
                         <button
                           onClick={() => setSelectedProject(null)}
-                          className="w-7 h-7 rounded-lg flex items-center justify-center text-white/40 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
+                          className="w-8 h-8 flex items-center justify-center bg-[#e60012] text-white border border-black shadow-[2px_2px_0px_#fff] hover:scale-110 active:scale-95 transition-transform cursor-pointer"
                         >
-                          <X size={16} />
+                          <X size={18} className="stroke-[3]" />
                         </button>
                       </div>
 
@@ -360,59 +320,47 @@ export default function Portfolio() {
                         {/* Title */}
                         <div>
                           <h3
-                            className="text-xl font-black text-white mb-1"
-                            style={{ fontFamily: "var(--font-outfit), sans-serif" }}
+                            className="text-2xl sm:text-3xl font-black text-white uppercase italic tracking-wide mb-1"
+                            style={{ fontFamily: "var(--font-bebas), Impact, sans-serif" }}
                           >
                             {selectedProject.title}
                           </h3>
                           {selectedProject.category && (
-                            <span className="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-md bg-white/5 text-slate-400 border border-white/10">
+                            <span className="inline-block text-xs font-black tracking-wider uppercase px-2 py-0.5 bg-black text-[#ffe600] border border-[#ffe600] -skew-x-12">
                               {selectedProject.category}
                             </span>
                           )}
                         </div>
 
-                        {/* Price */}
-                        <div>
+                        {/* Price Badge */}
+                        <div className="inline-block p-3 bg-black border-2 border-white/20 -skew-x-6 shadow-[4px_4px_0px_#e60012]">
+                          <span className="text-[10px] font-mono text-white/50 block font-bold">REWARD / BOUNTY:</span>
                           <p
-                            className="text-2xl font-black"
-                            style={{
-                              color: selectedProject.price && selectedProject.price > 0 ? "#22c55e" : "rgba(255,255,255,0.5)",
-                            }}
+                            className="text-2xl font-black text-[#ffe600]"
+                            style={{ fontFamily: "var(--font-bebas)" }}
                           >
                             {formatPrice(selectedProject.price)}
                           </p>
                         </div>
 
-                        {/* Buy Button → Discord */}
+                        {/* Order / Discord Button */}
                         <a
                           href={discordUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl text-sm font-bold text-white transition-all duration-300 hover:brightness-110 hover:scale-[1.02] active:scale-[0.98]"
-                          style={{
-                            background: "linear-gradient(135deg, #5865F2 0%, #4752C4 100%)",
-                            boxShadow: "0 4px 20px rgba(88,101,242,0.3)",
-                          }}
+                          className="p5-btn w-full text-center"
                           id="buy-now-btn"
                         >
-                          <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
-                            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.333-.947 2.418-2.157 2.418z" />
-                          </svg>
-                          Beli Sekarang
+                          <span>★ INITIATE COMMISSION / BUY ★</span>
                         </a>
 
-                        {/* How to Buy / Cara Beli */}
+                        {/* How to Order Info */}
                         {selectedProject.orderInfo && (
-                          <div>
-                            <p className="text-[10px] font-bold text-white/40 uppercase tracking-wider mb-2">Cara Beli / Cara Order</p>
-                            <div
-                              className="rounded-xl p-4 text-sm text-white/70 whitespace-pre-wrap leading-relaxed font-medium break-words"
-                              style={{
-                                background: "rgba(255,255,255,0.03)",
-                                border: "1px solid rgba(255,255,255,0.06)",
-                              }}
-                            >
+                          <div className="bg-[#181822] p-4 border border-white/20 -skew-x-3 shadow-[4px_4px_0px_#000]">
+                            <p className="text-[11px] font-black text-[#ffe600] uppercase tracking-wider mb-2" style={{ fontFamily: "var(--font-bebas)" }}>
+                              INFILTRATION / ORDER INSTRUCTIONS:
+                            </p>
+                            <div className="text-xs text-white/80 whitespace-pre-wrap leading-relaxed font-medium">
                               {selectedProject.orderInfo}
                             </div>
                           </div>
@@ -420,76 +368,47 @@ export default function Portfolio() {
 
                         {/* Description */}
                         {selectedProject.description && (
-                          <div>
-                            <p className="text-[10px] font-bold text-white/40 uppercase tracking-wider mb-2">Description</p>
-                            <div
-                              className="rounded-xl p-4 text-sm text-white/70 whitespace-pre-wrap leading-relaxed font-medium max-h-48 overflow-y-auto break-words"
-                              style={{
-                                background: "rgba(255,255,255,0.03)",
-                                border: "1px solid rgba(255,255,255,0.06)",
-                              }}
-                            >
+                          <div className="bg-[#181822] p-4 border border-white/20 -skew-x-3 shadow-[4px_4px_0px_#000]">
+                            <p className="text-[11px] font-black text-[#ffe600] uppercase tracking-wider mb-2" style={{ fontFamily: "var(--font-bebas)" }}>
+                              DOSSIER DETAILS:
+                            </p>
+                            <div className="text-xs text-white/80 whitespace-pre-wrap leading-relaxed font-medium max-h-40 overflow-y-auto">
                               {selectedProject.description}
                             </div>
                           </div>
                         )}
 
-                        {/* Preview Links — IG & TikTok */}
+                        {/* Preview Links */}
                         {(selectedProject.tiktokUrl || selectedProject.igUrl) && (
                           <div>
-                            <p className="text-[10px] font-bold text-white/40 uppercase tracking-wider mb-3">Preview Links</p>
+                            <p className="text-[11px] font-black text-white/60 uppercase tracking-wider mb-2" style={{ fontFamily: "var(--font-bebas)" }}>
+                              COGNITIVE PREVIEWS:
+                            </p>
                             <div className="flex flex-col gap-2">
                               {selectedProject.tiktokUrl && (
                                 <a
                                   href={selectedProject.tiktokUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 hover:bg-white/5 group"
-                                  style={{
-                                    background: "rgba(255,255,255,0.02)",
-                                    border: "1px solid rgba(255,255,255,0.06)",
-                                  }}
+                                  className="flex items-center justify-between p-3 bg-black border border-white/20 hover:border-[#e60012] transition-colors -skew-x-6 group"
                                 >
-                                  <div
-                                    className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
-                                    style={{ background: "rgba(0,242,254,0.1)", border: "1px solid rgba(0,242,254,0.2)" }}
-                                  >
-                                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="#00f2fe">
-                                      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
-                                    </svg>
-                                  </div>
-                                  <div className="flex-1 min-w-0">
-                                    <p className="text-xs font-bold text-white/80 group-hover:text-white transition-colors">Watch on TikTok</p>
-                                    <p className="text-[10px] text-white/30 truncate">{selectedProject.tiktokUrl}</p>
-                                  </div>
-                                  <ExternalLink className="w-3.5 h-3.5 text-white/20 group-hover:text-white/50 transition-colors flex-shrink-0" />
+                                  <span className="text-xs font-black text-white group-hover:text-[#ffe600] uppercase tracking-wider">
+                                    WATCH ON TIKTOK
+                                  </span>
+                                  <ExternalLink className="w-4 h-4 text-[#e60012]" />
                                 </a>
                               )}
-
                               {selectedProject.igUrl && (
                                 <a
                                   href={selectedProject.igUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 hover:bg-white/5 group"
-                                  style={{
-                                    background: "rgba(255,255,255,0.02)",
-                                    border: "1px solid rgba(255,255,255,0.06)",
-                                  }}
+                                  className="flex items-center justify-between p-3 bg-black border border-white/20 hover:border-[#e60012] transition-colors -skew-x-6 group"
                                 >
-                                  <div
-                                    className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
-                                    style={{ background: "rgba(225,48,108,0.1)", border: "1px solid rgba(225,48,108,0.2)" }}
-                                  >
-                                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="#E1306C">
-                                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
-                                    </svg>
-                                  </div>
-                                  <div className="flex-1 min-w-0">
-                                    <p className="text-xs font-bold text-white/80 group-hover:text-white transition-colors">Watch on Instagram</p>
-                                    <p className="text-[10px] text-white/30 truncate">{selectedProject.igUrl}</p>
-                                  </div>
-                                  <ExternalLink className="w-3.5 h-3.5 text-white/20 group-hover:text-white/50 transition-colors flex-shrink-0" />
+                                  <span className="text-xs font-black text-white group-hover:text-[#ffe600] uppercase tracking-wider">
+                                    WATCH ON INSTAGRAM
+                                  </span>
+                                  <ExternalLink className="w-4 h-4 text-[#e60012]" />
                                 </a>
                               )}
                             </div>

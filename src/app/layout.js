@@ -1,4 +1,4 @@
-import { Inter, Outfit } from "next/font/google";
+import { Inter, Outfit, Bebas_Neue } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -13,32 +13,37 @@ const outfit = Outfit({
   display: "swap",
 });
 
+const bebas = Bebas_Neue({
+  weight: "400",
+  variable: "--font-bebas",
+  subsets: ["latin"],
+  display: "swap",
+});
+
 export const metadata = {
-  title: "kidoobileks",
+  title: "KIDOSKIEE ★ PHANTOM AMV EDITOR",
   description:
-    "Portfolio of KID — AMV Editor & Motion Designer. Cinematic Anime Music Videos, motion graphics, and visual effects that tell stories.",
-  keywords: ["AMV Editor", "Motion Designer", "Anime Music Video", "Video Editing", "Motion Graphics"],
+    "Portfolio of KID — AMV Editor & Motion Designer. Stealing hearts with cinematic Anime Music Videos and high-octane motion graphics.",
+  keywords: ["AMV Editor", "Motion Designer", "Persona 5", "Anime Music Video", "Video Editing", "Motion Graphics"],
   openGraph: {
-    title: "KID | AMV Editor & Designer",
-    description: "Cinematic Anime Music Videos, motion graphics, and visual effects.",
+    title: "KIDOSKIEE ★ PHANTOM AMV EDITOR",
+    description: "Cinematic Anime Music Videos, motion graphics, and visual effects that steal hearts.",
     type: "website",
   },
 };
-
-import SmoothScroll from "@/components/SmoothScroll";
 
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${outfit.variable} scroll-smooth`}
+      className={`${inter.variable} ${outfit.variable} ${bebas.variable}`}
       style={{ fontFamily: "var(--font-inter), system-ui, sans-serif" }}
     >
-      <body className="bg-mograph-theme min-h-screen flex flex-col relative overflow-x-hidden">
-        <SmoothScroll>
-          {children}
-        </SmoothScroll>
+      <body className="bg-p5-theme h-screen flex flex-col relative overflow-hidden text-white">
+        {children}
       </body>
     </html>
   );
 }
+
+
