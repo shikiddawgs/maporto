@@ -1,132 +1,94 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView, useSpring, useScroll } from "framer-motion";
+import { motion } from "framer-motion";
 
-const timeline = [
+const EASE_APPLE = [0.22, 1, 0.36, 1];
+
+const MILESTONES = [
   {
     year: "2020",
-    code: "AWAKENING",
-    title: "Started Editing For Fun",
-    desc: "First contact with AMV creation. Messing around with clips on mobile devices and basic PC software. The spark of the Phantom Thief awakens.",
+    label: "Beginnings",
+    title: "Started editing for fun",
+    desc: "First experiments cutting anime clips on mobile and entry-level PC editors — discovering how rhythm and timing shape mood.",
   },
   {
     year: "2022",
-    code: "PALACE INFILTRATION",
+    label: "Foundation",
     title: "Stepping into After Effects",
-    desc: "Switched to After Effects. Navigating graphs, keyframes, and speed ramps to forge dynamic anime music video transitions.",
+    desc: "Moved full-time into After Effects. Learned graph editor velocity, custom easing curves, and smooth speed ramps for dynamic AMVs.",
   },
   {
     year: "2023",
-    code: "PERSONA FUSION",
-    title: "Mastering Plugins & VFX",
-    desc: "Discovered Sapphire, Magic Bullet Looks, and deep compositing. Experimenting with lighting, color grades, and heavy impact cuts.",
+    label: "Craft",
+    title: "Mastering plugins & VFX",
+    desc: "Built deep compositing workflows with Sapphire, Boris FX, and Magic Bullet Looks — refining lighting, color correction, and heavy impacts.",
   },
   {
-    year: "2024",
-    code: "ALL-OUT ATTACK",
-    title: "Continuous Mastery",
-    desc: "Pushing the boundaries of rhythm syncing, motion design, and visual storytelling. Ready to steal hearts with every frame.",
+    year: "2024 — Present",
+    label: "Releases",
+    title: "Continuous mastery & project packs",
+    desc: "Combining 3D camera projection, sound staging, and kinetic design while sharing organized .aep project files for other editors.",
   },
 ];
 
 export default function AboutTimeline() {
-  const sectionRef = useRef(null);
-  const timelineRef = useRef(null);
-  const inView = useInView(sectionRef, { once: false, margin: "-60px" });
-
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ["start end", "end end"],
-  });
-
-  const scaleY = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001,
-  });
-
   return (
-    <section ref={sectionRef} className="relative z-10 py-24 px-6 overflow-hidden">
-      <div className="max-w-6xl mx-auto">
-        {/* Section Header */}
+    <section
+      id="journey"
+      className="bg-[#f5f5f7] py-20 sm:py-28 lg:py-32 px-5 sm:px-8"
+    >
+      <div className="max-w-[1080px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        {/* Left Sticky Column */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-center mb-14"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: EASE_APPLE }}
+          className="lg:col-span-4 lg:sticky lg:top-24"
         >
-          <span className="section-label mb-2">★ PALACE CHRONICLES ★</span>
-          <h3 className="text-3xl sm:text-5xl font-black text-white italic tracking-wider -skew-x-12 uppercase drop-shadow-[3px_3px_0px_#e60012] mt-2 font-p5">
-            INFILTRATION TIMELINE
-          </h3>
+          <p className="text-xs sm:text-[13px] font-medium text-[#6e6e73] mb-2">
+            Journey
+          </p>
+          <h2 className="text-[clamp(2rem,4.5vw,3.25rem)] font-semibold tracking-[-0.035em] leading-[1.08] text-[#1d1d1f]">
+            How it started.
+          </h2>
+          <p className="text-sm sm:text-[15px] text-[#6e6e73] leading-relaxed mt-4 max-w-sm">
+            From casual mobile edits to full After Effects motion workflows.
+          </p>
         </motion.div>
 
-        <div className="relative" ref={timelineRef}>
-          {/* Center Background Line */}
-          <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-1.5 -translate-x-1/2 bg-white/20" />
+        {/* Right Milestones */}
+        <div className="lg:col-span-8 flex flex-col gap-4">
+          {MILESTONES.map((item, idx) => (
+            <motion.div
+              key={item.year}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.15 }}
+              transition={{
+                duration: 0.55,
+                delay: idx * 0.08,
+                ease: EASE_APPLE,
+              }}
+              className="rounded-[24px] bg-white p-6 sm:p-7 border border-black/[0.05] shadow-[0_2px_14px_rgba(0,0,0,0.03)]"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span className="text-xs font-semibold text-[#1d1d1f] bg-[#f5f5f7] px-3 py-1 rounded-full">
+                  {item.year}
+                </span>
+                <span className="text-xs font-medium text-[#86868b]">
+                  {item.label}
+                </span>
+              </div>
 
-          {/* Active Persona 5 Red Line */}
-          <motion.div
-            className="hidden md:block absolute left-1/2 top-0 bottom-0 w-1.5 -translate-x-1/2 origin-top bg-[#e60012] shadow-[0_0_12px_#e60012] z-10"
-            style={{ scaleY }}
-          />
-
-          <div className="flex flex-col gap-10">
-            {timeline.map((item, i) => {
-              const isLeft = i % 2 === 0;
-              return (
-                <motion.div
-                  key={item.year}
-                  initial={{ opacity: 0, x: isLeft ? -50 : 50 }}
-                  animate={inView ? { opacity: 1, x: 0 } : {}}
-                  transition={{
-                    duration: 0.6,
-                    delay: 0.3 + i * 0.12,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className={`md:flex items-center gap-8 ${isLeft ? "" : "md:flex-row-reverse"}`}
-                >
-                  <div className="md:w-1/2">
-                    <div
-                      className={`p-6 bg-[#14141a] border-2 border-white/20 -skew-x-6 hover:-skew-x-8 shadow-[6px_6px_0px_#000000] hover:shadow-[6px_6px_0px_#e60012] transition-all duration-200 ${
-                        isLeft ? "md:text-right" : "md:text-left"
-                      }`}
-                    >
-                      <div
-                        className={`skew-x-6 flex items-center gap-2 mb-2 ${
-                          isLeft ? "md:justify-end" : "md:justify-start"
-                        }`}
-                      >
-                        <span className="bg-[#e60012] text-white px-2 py-0.5 text-xs font-black -skew-x-12 border border-black shadow-[2px_2px_0px_#fff] font-p5">
-                          MISSION {item.year}
-                        </span>
-                        <span className="text-[#ffe600] font-mono text-xs font-black tracking-widest">
-                          [{item.code}]
-                        </span>
-                      </div>
-
-                      <div className="skew-x-6">
-                        <h4 className="font-black text-xl sm:text-2xl text-white uppercase italic tracking-wide mb-2 font-p5">
-                          {item.title}
-                        </h4>
-                        <p className="text-white/70 text-sm leading-relaxed font-medium">
-                          {item.desc}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Center Persona Star Marker */}
-                  <div className="hidden md:flex w-9 h-9 bg-black border-2 border-[#e60012] -skew-x-12 items-center justify-center flex-shrink-0 z-20 shadow-[3px_3px_0px_#ffffff]">
-                    <span className="text-[#ffe600] text-sm font-black skew-x-12">★</span>
-                  </div>
-
-                  <div className="md:w-1/2" />
-                </motion.div>
-              );
-            })}
-          </div>
+              <h3 className="text-lg sm:text-[21px] font-semibold tracking-[-0.02em] text-[#1d1d1f]">
+                {item.title}
+              </h3>
+              <p className="text-sm text-[#6e6e73] leading-relaxed mt-2">
+                {item.desc}
+              </p>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

@@ -1,193 +1,163 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
-import { useSlide, SLIDES } from "./SlideContext";
+import { Menu, X, SlidersHorizontal } from "lucide-react";
 
-// Nav links (skip landing slide)
-const navLinks = SLIDES.slice(1).map((s) => ({
-  label: s.label,
-  slideId: s.id,
-  code: s.code,
-}));
+const NAV_LINKS = [
+  { id: "projects", label: "Projects", href: "#projects" },
+  { id: "skills", label: "Skills", href: "#skills" },
+  { id: "journey", label: "Journey", href: "#journey" },
+  { id: "contact", label: "Contact", href: "#contact" },
+];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
+  const [activeId, setActiveId] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
-  const { currentSlide, goToSlideById } = useSlide();
-
-  // Get active label from current slide
-  const activeSlideData = SLIDES[currentSlide];
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const sections = NAV_LINKS.map((item) => document.getElementById(item.id)).filter(
+      Boolean
+    );
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          setActiveId(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
   }, []);
 
-  const handleNavClick = (slideId) => {
-    goToSlideById(slideId);
+  const handleLinkClick = () => {
     setMenuOpen(false);
   };
 
   return (
-    <motion.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed top-0 left-0 right-0 z-50 pointer-events-none pt-4"
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between pointer-events-auto">
-
-        {/* ── Left: Persona 5 Phantom Badge & Profile ── */}
-        <div className="flex-1 flex items-center justify-start">
-          <div className="relative flex items-center group/profile py-2">
-            <button
-              onClick={() => handleNavClick("landing")}
-              className="flex items-center gap-3 relative z-10 group cursor-pointer"
-            >
-              {/* Slanted Avatar Frame */}
-              <div className="relative">
-                <div className="absolute inset-0 bg-[#e60012] -skew-x-12 translate-x-1 translate-y-1 group-hover:translate-x-1.5 group-hover:translate-y-1.5 transition-transform" />
-                <div className="w-11 h-11 bg-black border-2 border-white -skew-x-12 overflow-hidden relative shadow-[4px_4px_0px_#000000]">
-                  <img
-                    src="/profile.png"
-                    alt="KID"
-                    className="w-full h-full object-cover skew-x-12 scale-110"
-                  />
-                </div>
-              </div>
-
-              {/* Title & Calling Card Callout */}
-              <div className="flex flex-col leading-none">
-                <div className="flex items-center gap-1.5">
-                  <span className="bg-[#e60012] text-white text-[10px] font-black px-1.5 py-0.5 -skew-x-12 tracking-widest uppercase border border-black shadow-[2px_2px_0px_#000]">
-                    P5
-                  </span>
-                  <span
-                    className="font-black text-2xl tracking-wider text-white italic drop-shadow-[2px_2px_0px_#e60012] transition-colors group-hover:text-[#ffe600] font-p5"
-                  >
-                    KIDOSKIEE
-                  </span>
-                </div>
-                <span className="text-[10px] font-mono tracking-[0.25em] text-[#ff4d5a] uppercase font-bold pl-0.5">
-                  PHANTOM THIEF ★
-                </span>
-              </div>
-            </button>
-
-            {/* Admin shortcut */}
-            <div className="ml-3">
-              <a
-                href="/admin-portal"
-                className="inline-flex items-center justify-center w-7 h-7 bg-black text-[#ffe600] border border-[#e60012] -skew-x-12 hover:bg-[#e60012] hover:text-white hover:scale-110 transition-all shadow-[2px_2px_0px_#000]"
-                title="Meta-Nav Admin Portal"
-              >
-                <span className="text-[11px] font-black skew-x-12">◈</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* ── Center: Persona 5 Slanted Ribbon Nav ── */}
-        <nav
-          className={`hidden md:flex items-center px-3 py-1.5 -skew-x-12 transition-all duration-300 ${
-            scrolled
-              ? "bg-[#0c0c0e]/95 border-2 border-[#e60012] shadow-[6px_6px_0px_#000000]"
-              : "bg-[#141419]/90 border-2 border-white/40 shadow-[4px_4px_0px_#e60012]"
-          }`}
+    <header className="fixed top-0 inset-x-0 z-50 h-12 sm:h-14 bg-white/80 backdrop-blur-xl border-b border-black/[0.06]">
+      <div className="max-w-[1080px] mx-auto h-full px-5 sm:px-8 flex items-center justify-between gap-4">
+        {/* Left: Brand */}
+        <a
+          href="#top"
+          className="flex items-center gap-2.5 text-[#1d1d1f] shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0071e3] rounded-full"
         >
-          <div className="flex items-center space-x-1 skew-x-12">
-            {navLinks.map((link) => {
-              const isActive = activeSlideData?.id === link.slideId;
-              return (
-                <button
-                  key={link.label}
-                  onClick={() => handleNavClick(link.slideId)}
-                  className={`relative px-3.5 py-1.5 text-sm font-bold uppercase tracking-wider transition-all duration-150 font-p5 cursor-pointer ${
-                    isActive
-                      ? "text-black bg-[#ffe600] -skew-x-12 shadow-[3px_3px_0px_#e60012] border border-black font-black"
-                      : "text-white/80 hover:text-white hover:bg-[#e60012]/30 hover:-skew-x-12"
-                  }`}
-                  style={{ fontSize: "1.25rem" }}
-                >
-                  <span className={isActive ? "skew-x-12 inline-flex items-center gap-1" : "inline-flex items-center gap-1"}>
-                    {isActive && <span className="text-[#e60012] text-xs">★</span>}
-                    {link.label}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+          <img
+            src="/profile.png"
+            alt="KIDOSKIEE"
+            className="w-6 h-6 rounded-full object-cover ring-1 ring-black/10"
+          />
+          <span className="text-[15px] font-semibold tracking-[-0.02em]">
+            KIDOSKIEE
+          </span>
+        </a>
+
+        {/* Center: Desktop Nav */}
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-7">
+          {NAV_LINKS.map((link) => {
+            const isActive = activeId === link.id;
+            return (
+              <a
+                key={link.id}
+                href={link.href}
+                className={`text-[13px] transition-colors py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0071e3] rounded ${
+                  isActive
+                    ? "text-[#1d1d1f] font-medium"
+                    : "text-[#6e6e73] hover:text-[#1d1d1f] font-normal"
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
-        {/* ── Right: Calling Card Status & Mobile Burger ── */}
-        <div className="flex-1 flex items-center justify-end gap-3">
-          {/* Persona "Take Your Time" HUD Tag */}
-          <div className="hidden lg:flex items-center gap-2 bg-black px-3 py-1 -skew-x-12 border border-[#e60012] shadow-[3px_3px_0px_#ffffff]">
-            <span className="w-2 h-2 rounded-full bg-[#ffe600] animate-ping" />
-            <span
-              className="text-xs font-black text-white tracking-widest skew-x-12 uppercase font-p5"
-            >
-              TAKE YOUR TIME
-            </span>
-          </div>
+        {/* Right: Actions */}
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <a
+            href="#contact"
+            className="hidden sm:inline-flex items-center rounded-full bg-[#1d1d1f] text-white text-xs font-medium px-3.5 py-1.5 hover:bg-[#333336] transition-colors"
+          >
+            Commission
+          </a>
 
-          {/* Mobile Burger */}
-          <div className="md:hidden flex items-center">
-            <button
-              className="w-10 h-10 flex items-center justify-center bg-[#e60012] text-white border-2 border-black -skew-x-12 shadow-[3px_3px_0px_#ffffff] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer"
-              onClick={() => setMenuOpen((v) => !v)}
-              aria-label="Toggle menu"
-            >
-              <div className="skew-x-12">
-                {menuOpen ? <X size={22} className="stroke-[3]" /> : <Menu size={22} className="stroke-[3]" />}
-              </div>
-            </button>
-          </div>
+          <Link
+            href="/admin-portal"
+            aria-label="Admin Portal"
+            title="Admin Portal"
+            className="w-9 h-9 rounded-full flex items-center justify-center text-[#86868b] hover:text-[#1d1d1f] hover:bg-black/[0.05] transition-colors"
+          >
+            <SlidersHorizontal className="w-4 h-4" />
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="md:hidden min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center text-[#1d1d1f] rounded-full hover:bg-black/[0.05] transition-colors cursor-pointer"
+          >
+            {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
-
       </div>
 
-      {/* Mobile Menu Persona 5 Drawer */}
+      {/* Mobile Dropdown */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -15, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -15, scale: 0.95 }}
-            transition={{ duration: 0.2 }}
-            className="md:hidden mx-4 mt-3 p-4 bg-[#0e0e12] border-3 border-[#e60012] shadow-[8px_8px_0px_#000000] pointer-events-auto relative overflow-hidden"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="md:hidden bg-white/95 backdrop-blur-2xl border-b border-black/[0.08] px-5 py-3 shadow-[0_12px_32px_rgba(0,0,0,0.08)]"
           >
-            {/* Top red header ribbon */}
-            <div className="bg-[#e60012] text-black px-3 py-1 -skew-x-12 font-black text-sm uppercase tracking-wider mb-4 inline-block border border-black shadow-[2px_2px_0px_#fff]">
-              <span className="skew-x-12 inline-block">PHANTOM THIEVES MENU</span>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              {navLinks.map((link) => (
-                <button
-                  key={link.label}
-                  onClick={() => handleNavClick(link.slideId)}
-                  className={`flex items-center justify-between px-4 py-2.5 text-base font-bold uppercase transition-all -skew-x-12 border cursor-pointer ${
-                    activeSlideData?.id === link.slideId
-                      ? "bg-[#ffe600] text-black border-black shadow-[4px_4px_0px_#e60012]"
-                      : "bg-[#181820] text-white border-white/20 hover:bg-[#e60012] hover:text-white"
-                  }`}
-                  style={{ fontFamily: "var(--font-bebas), Impact, sans-serif", fontSize: "1.3rem" }}
+            <nav aria-label="Mobile Navigation" className="flex flex-col">
+              {NAV_LINKS.map((link) => {
+                const isActive = activeId === link.id;
+                return (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    onClick={handleLinkClick}
+                    className={`min-h-[44px] flex items-center justify-between text-[15px] border-b border-black/[0.05] transition-colors ${
+                      isActive
+                        ? "text-[#1d1d1f] font-semibold"
+                        : "text-[#6e6e73] hover:text-[#1d1d1f]"
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                  </a>
+                );
+              })}
+              <div className="pt-3 pb-1 flex items-center gap-2.5">
+                <a
+                  href="#contact"
+                  onClick={handleLinkClick}
+                  className="flex-1 min-h-[44px] rounded-full bg-[#1d1d1f] text-white text-sm font-medium flex items-center justify-center hover:bg-[#333336] transition-colors"
                 >
-                  <span className="skew-x-12 flex items-center gap-2">
-                    <span className="text-[#e60012] font-mono text-xs">#{link.code}</span>
-                    {link.label}
-                  </span>
-                  <span className="skew-x-12 text-xs">➔</span>
-                </button>
-              ))}
-            </div>
+                  Commission
+                </a>
+                <Link
+                  href="/admin-portal"
+                  onClick={handleLinkClick}
+                  className="min-h-[44px] px-4 rounded-full bg-[#f5f5f7] text-[#1d1d1f] text-sm font-medium flex items-center justify-center hover:bg-[#e8e8ed] transition-colors"
+                >
+                  Admin
+                </Link>
+              </div>
+            </nav>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

@@ -1,257 +1,187 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView, useSpring, useMotionValue } from "framer-motion";
+import { motion } from "framer-motion";
 
-const skills = [
+const EASE_APPLE = [0.22, 1, 0.36, 1];
+
+const SKILLS = [
   {
     id: "ae",
-    name: "After Effects",
-    level: 92,
-    icon: "Ae",
-    element: "PSY",
-    iconBg: "#0c0c12",
-    iconColor: "#31a8ff",
-    category: "Main Weapon",
+    title: "After Effects",
+    meta: "5+ Years",
+    subtitle: "Keyframe Dynamics & Graph Velocity",
+    highlight:
+      "40+ AMV projects with 2.5M+ cumulative views. Precision speed ramping, custom shakes, and 3D camera projection.",
+    tags: ["Sapphire", "Deep Glow", "RSMB", "Trapcode", "Boris FX"],
+    span: "sm:col-span-2 lg:col-span-4",
+    featured: true,
   },
   {
     id: "am",
-    name: "Alight Motion",
-    level: 88,
-    icon: "AM",
-    element: "WIND",
-    iconBg: "#0c0c12",
-    iconColor: "#00d293",
-    category: "Mobile Rig",
+    title: "Alight Motion",
+    meta: "Mobile & Motion",
+    subtitle: "Keyframe Curves & Mobile AMV Craft",
+    highlight:
+      "Graph-based transitions, null-object shakes, clean masking, and XML motion presets on mobile.",
+    tags: ["Graph Curves", "Null Objects", "XML Presets"],
+    span: "lg:col-span-2",
   },
   {
-    id: "cc",
-    name: "CapCut",
-    level: 90,
-    icon: "CC",
-    element: "SLASH",
-    iconBg: "#0c0c12",
-    iconColor: "#25f4ee",
-    category: "Quick Strike",
-  },
-  {
-    id: "amv",
-    name: "AMV Editing",
-    level: 95,
-    icon: "★",
-    element: "FIRE",
-    iconBg: "#e60012",
-    iconColor: "#ffffff",
-    category: "All-Out Attack",
+    id: "capcut",
+    title: "CapCut",
+    meta: "Fast Cuts & Sync",
+    subtitle: "Beat-Synced Edits & Velocity Flow",
+    highlight:
+      "Snappy beat cuts, smooth velocity timing, and quick short-form reel assembly.",
+    tags: ["Velocity", "Beat Sync", "Color Filters"],
+    span: "lg:col-span-2",
   },
   {
     id: "mg",
-    name: "Motion Graphics",
-    level: 85,
-    icon: "◈",
-    element: "ELEC",
-    iconBg: "#0c0c12",
-    iconColor: "#c084fc",
-    category: "Visual Magic",
+    title: "Motion Graphics",
+    meta: "4+ Years",
+    subtitle: "Kinetic Type, UI & Expressions",
+    highlight:
+      "Clean HUDs, title cards, and expressive typography animated with custom curves.",
+    tags: ["Overlord", "Flow", "Expressions"],
+    span: "lg:col-span-2",
   },
   {
     id: "vfx",
-    name: "Visual Effects",
-    level: 80,
-    icon: "✦",
-    element: "NUKE",
-    iconBg: "#0c0c12",
-    iconColor: "#f59e0b",
-    category: "Cognitive VFX",
+    title: "Visual Effects",
+    meta: "3.5 Years",
+    subtitle: "Color Grading & Optical Compositing",
+    highlight:
+      "Atmospheric color setups, optical flares, halation glow, and clean scene blending.",
+    tags: ["Magic Bullet Looks", "FilmConvert", "Optical Flares"],
+    span: "lg:col-span-2",
   },
   {
-    id: "sapphire",
-    name: "Sapphire FX",
-    level: 78,
-    icon: "◆",
-    element: "BLESS",
-    iconBg: "#0c0c12",
-    iconColor: "#00a3ff",
-    category: "Accessory",
-  },
-  {
-    id: "mbl",
-    name: "Magic Bullet",
-    level: 82,
-    icon: "◉",
-    element: "CURSE",
-    iconBg: "#0c0c12",
-    iconColor: "#ff8800",
-    category: "Color Grading",
-  },
-  {
-    id: "mlbb",
-    name: "Mythic Immortal",
-    level: 100,
-    stars: 232,
-    element: "ALMIGHTY",
-    isTrophy: true,
-    iconSize: "w-20 h-20",
-    icon: <img src="/ml-immortal-232.png" alt="Mythic Immortal 232 Stars" className="w-full h-full object-cover" />,
-    iconBg: "#000000",
-    iconColor: "#ffe600",
-    category: "Max Confidant",
+    id: "sound",
+    title: "Sound Design",
+    meta: "3+ Years",
+    subtitle: "Sub-Bass Risers & Combat SFX",
+    highlight:
+      "Layered impacts, risers, and spatial transitions synced tightly to motion.",
+    tags: ["iZotope RX", "FabFilter Pro-Q3", "Soundly"],
+    span: "lg:col-span-3",
   },
 ];
 
-
-
-function SkillBadge({ skill, index }) {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-
-  const handleMouse = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    x.set((e.clientX - cx) * 0.1);
-    y.set((e.clientY - cy) * 0.1);
-  };
-
-  const handleLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
-
-  const springX = useSpring(x, { stiffness: 300, damping: 25 });
-  const springY = useSpring(y, { stiffness: 300, damping: 25 });
-
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: false, margin: "-50px" });
-
-  const isSpecial = skill.isTrophy;
-
-  return (
-    <motion.div
-      ref={ref}
-      id={`skill-${skill.id}`}
-      initial={{ opacity: 0, y: 30, skewX: -6 }}
-      animate={inView ? { opacity: 1, y: 0, skewX: -6 } : {}}
-      transition={{
-        duration: 0.45,
-        delay: index * 0.05,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      onMouseMove={handleMouse}
-      onMouseLeave={handleLeave}
-      whileHover={{
-        scale: 1.05,
-        skewX: -8,
-        y: -6,
-      }}
-      whileTap={{ scale: 0.98 }}
-      className={`relative p-4 flex flex-col items-center text-center cursor-pointer transition-all duration-200 border-2 ${
-        isSpecial
-          ? "bg-[#181800] border-[#ffe600] shadow-[5px_5px_0px_#e60012]"
-          : "bg-[#141419] border-white/20 hover:border-[#e60012] shadow-[5px_5px_0px_#000000] hover:shadow-[5px_5px_0px_#e60012]"
-      }`}
-      style={{
-        x: springX,
-        y: springY,
-      }}
-    >
-      {/* Element Affinity Tag (Persona 5 style) */}
-      <div className="absolute top-2 right-2 flex items-center gap-1">
-        <span
-          className={`text-[9px] font-black px-1.5 py-0.5 tracking-wider uppercase border ${
-            isSpecial
-              ? "bg-[#ffe600] text-black border-black"
-              : "bg-black text-[#e60012] border-[#e60012]"
-          }`}
-          style={{ fontFamily: "var(--font-bebas)" }}
-        >
-          {skill.element}
-        </span>
-      </div>
-
-      {/* Icon Badge */}
-      <div
-        className={`${skill.iconSize || "w-13 h-13"} mt-2 mb-3 flex items-center justify-center text-xl font-black border-2 border-white/40 shadow-[3px_3px_0px_#000] overflow-hidden`}
-        style={{
-          background: skill.iconBg,
-          color: skill.iconColor,
-        }}
-      >
-        <div className="w-full h-full flex items-center justify-center">
-          {skill.icon}
-        </div>
-      </div>
-
-      {/* Skill Name */}
-      <p
-        className="font-black text-sm text-white uppercase tracking-wider mb-0.5 font-p5"
-        style={{ fontSize: "1.25rem" }}
-      >
-        {skill.name}
-      </p>
-
-      {/* Category badge */}
-      <span className="text-[10px] tracking-widest uppercase font-mono font-bold text-[#ffe600] mb-3">
-        {skill.category}
-      </span>
-
-      {/* Persona HP/SP Style Progress Gauge */}
-      <div className="w-full h-2.5 bg-black border border-white/40 relative overflow-hidden">
-        <motion.div
-          initial={{ width: 0 }}
-          animate={inView ? { width: `${skill.level}%` } : { width: 0 }}
-          transition={{ duration: 0.9, delay: index * 0.05 + 0.2, ease: "easeOut" }}
-          className={`h-full ${isSpecial ? "bg-[#ffe600]" : "bg-[#e60012]"}`}
-        />
-      </div>
-
-      <div className="w-full flex justify-between items-center text-[10px] font-mono mt-1 text-white/70 font-bold">
-        <span>RANK</span>
-        <span style={{ color: isSpecial ? "#ffe600" : "#ff4d5a" }}>
-          {skill.stars ? `${skill.stars} STARS ★` : `${skill.level} / 100`}
-        </span>
-      </div>
-    </motion.div>
-  );
-}
-
 export default function AboutSkills() {
-  const sectionRef = useRef(null);
-  const inView = useInView(sectionRef, { once: false, margin: "-60px" });
-
   return (
-    <section id="skills" ref={sectionRef} className="relative z-10 py-24 px-6 overflow-hidden">
-      <div className="max-w-6xl mx-auto">
-
-        {/* ── Section Header ── */}
+    <section
+      id="skills"
+      className="bg-white py-20 sm:py-28 lg:py-32 px-5 sm:px-8"
+    >
+      <div className="max-w-[1080px] mx-auto">
+        {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: EASE_APPLE }}
+          className="mb-10 sm:mb-14 flex flex-col sm:flex-row sm:items-end justify-between gap-4"
         >
-          <div className="inline-block mb-3">
-            <span className="section-label">★ ARSENAL &amp; CONFIDANT ★</span>
+          <div>
+            <p className="text-xs sm:text-[13px] font-medium text-[#6e6e73] mb-2">
+              Skills &amp; Tools
+            </p>
+            <h2 className="text-[clamp(2rem,4.5vw,3.25rem)] font-semibold tracking-[-0.035em] leading-[1.08] text-[#1d1d1f]">
+              Built on precision.
+            </h2>
           </div>
-
-          <h2
-            className="text-4xl sm:text-6xl font-black text-white italic tracking-wider -skew-x-12 uppercase drop-shadow-[3px_3px_0px_#e60012] mb-3 font-p5"
-          >
-            SKILLSET &amp; COGNITIVE STATS
-          </h2>
-
-          <div className="w-32 h-1 bg-[#e60012] mx-auto mb-4 -skew-x-12" />
-
-          <p className="text-white/70 max-w-lg mx-auto text-sm sm:text-base font-medium">
-            Combat disciplines, software mastery, and editing arsenals tuned for maximum cinematic impact.
+          <p className="text-sm sm:text-[15px] text-[#6e6e73] max-w-sm leading-relaxed">
+            The software, plugins, and craft behind every edit and release.
           </p>
         </motion.div>
 
-        {/* ── Skills Grid ── */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-          {skills.map((skill, i) => (
-            <SkillBadge key={skill.id} skill={skill} index={i} />
+        {/* Apple Bento Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-5">
+          {SKILLS.map((skill, idx) => (
+            <motion.div
+              key={skill.id}
+              initial={{ opacity: 0, y: 28, scale: 0.98 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: false, amount: 0.15 }}
+              transition={{
+                duration: 0.55,
+                delay: Math.min(idx * 0.06, 0.36),
+                ease: EASE_APPLE,
+              }}
+              className={`${skill.span} bg-[#f5f5f7] rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 border border-black/[0.04] hover:bg-[#efeff2] transition-colors flex flex-col justify-between gap-5`}
+            >
+              <div>
+                <div className="flex items-center justify-between gap-3 mb-4">
+                  <span className="text-[11px] font-medium text-[#6e6e73] bg-white px-2.5 py-1 rounded-full border border-black/[0.05]">
+                    {skill.meta}
+                  </span>
+                </div>
+
+                <h3
+                  className={`${
+                    skill.featured
+                      ? "text-2xl sm:text-[28px]"
+                      : "text-xl sm:text-[22px]"
+                  } font-semibold tracking-[-0.025em] text-[#1d1d1f]`}
+                >
+                  {skill.title}
+                </h3>
+                <p className="text-sm font-medium text-[#1d1d1f]/80 mt-1">
+                  {skill.subtitle}
+                </p>
+                <p className="text-xs sm:text-[13px] text-[#6e6e73] leading-relaxed mt-3 max-w-xl">
+                  {skill.highlight}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5">
+                {skill.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="text-[11px] font-medium text-[#1d1d1f]/80 bg-white px-2.5 py-1 rounded-full border border-black/[0.05]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
           ))}
+
+          {/* Off the Timeline — MLBB Trophy Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 28, scale: 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.15 }}
+            transition={{
+              duration: 0.55,
+              delay: 0.36,
+              ease: EASE_APPLE,
+            }}
+            className="lg:col-span-3 bg-[#f5f5f7] rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 border border-black/[0.04] hover:bg-[#efeff2] transition-colors flex flex-col justify-between gap-5"
+          >
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-[11px] font-medium text-[#6e6e73] bg-white px-2.5 py-1 rounded-full border border-black/[0.05]">
+                Off the Timeline
+              </span>
+              <span className="text-[11px] font-medium text-[#1d1d1f]/80 bg-white px-2.5 py-1 rounded-full border border-black/[0.05]">
+                232 ★
+              </span>
+            </div>
+
+            <div>
+              <h3 className="text-xl sm:text-[22px] font-semibold tracking-[-0.025em] text-[#1d1d1f]">
+                Mythic Immortal
+              </h3>
+              <p className="text-sm font-medium text-[#1d1d1f]/80 mt-1">
+                232 Stars Peak · Mobile Legends
+              </p>
+              <p className="text-xs sm:text-[13px] text-[#6e6e73] leading-relaxed mt-3">
+                Competitive peak rank outside of motion work — macro discipline
+                and split-second timing.
+              </p>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

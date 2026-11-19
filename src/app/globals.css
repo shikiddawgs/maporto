@@ -1,301 +1,133 @@
 @import "tailwindcss";
 
-/* ===== PERSONA 5 JOKER AUTHENTIC FONT ===== */
-@font-face {
-  font-family: 'P5Hatty';
-  src: url('/p5hatty.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
-  /* Persona 5 Iconic Color Palette (Red, Black, White) */
-  --p5-red: #e60012;
-  --p5-red-glow: rgba(230, 0, 18, 0.7);
-  --p5-crimson: #ba000f;
-  --p5-black: #0a0a0c;
-  --p5-dark: #121216;
-  --p5-card: #16161c;
-  --p5-white: #ffffff;
-  --p5-yellow: #ffe600;
-  --p5-gray: #24242a;
+  /* Monochrome Apple / iPhone Tokens */
+  --bg-page: #ffffff;
+  --bg-subtle: #f5f5f7;
+  --bg-stage: #c2c3c8;
+  --bg-card: #ffffff;
 
-  /* Font variables */
-  --font-p5: 'P5Hatty', var(--font-bebas), Impact, sans-serif;
+  --ink-primary: #1d1d1f;
+  --ink-secondary: #6e6e73;
+  --ink-tertiary: #86868b;
 
-  /* Compatibility mappings */
-  --bg-void: var(--p5-black);
-  --bg-deep: var(--p5-dark);
-  --bg-surface: rgba(230, 0, 18, 0.05);
-  --bg-glass: rgba(10, 10, 12, 0.85);
+  --border-hairline: rgba(0, 0, 0, 0.08);
 
-  --accent-primary: var(--p5-red);
-  --accent-secondary: var(--p5-yellow);
-  --accent-muted: #ff4d5a;
-  --accent-tint: #ffcdd2;
-  
-  --text-primary: #ffffff;
-  --text-muted: #d1d5db;
-  --text-dim: #9ca3af;
-
-  --border-light: rgba(255, 255, 255, 0.2);
-  --border-subtle: rgba(230, 0, 18, 0.3);
-
-  --shape-color: 230, 0, 18;
+  /* Preserved tokens for /admin-portal */
+  --accent-primary: #0071e3;
+  --accent-secondary: #0077ed;
+  --accent-muted: #86868b;
+  --accent-tint: rgba(0, 0, 0, 0.08);
+  --bg-void: #0b0b0e;
+  --bg-deep: #141418;
+  --bg-surface: rgba(255, 255, 255, 0.04);
+  --bg-glass: rgba(15, 15, 20, 0.72);
+  --text-primary: #1d1d1f;
+  --text-muted: #6e6e73;
+  --text-dim: #86868b;
+  --border-light: rgba(255, 255, 255, 0.1);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --shape-color: 148, 163, 184;
 }
 
 @theme inline {
-  --color-background: var(--p5-black);
-  --color-foreground: var(--p5-white);
-  --color-p5-red: var(--p5-red);
-  --color-p5-crimson: var(--p5-crimson);
-  --color-p5-black: var(--p5-black);
-  --color-p5-dark: var(--p5-dark);
-  --color-p5-yellow: var(--p5-yellow);
-  --color-accent-primary: var(--p5-red);
-  --color-accent-secondary: var(--p5-yellow);
+  --color-background: #ffffff;
+  --color-foreground: #1d1d1f;
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
 }
 
-/* ===== PERSONA 5 BASE THEME ===== */
-.bg-p5-theme {
-  background-color: #0a0a0c;
-  background-image: 
-    radial-gradient(circle at 50% 30%, rgba(230, 0, 18, 0.2) 0%, transparent 60%),
-    radial-gradient(circle at 10% 80%, rgba(230, 0, 18, 0.15) 0%, transparent 45%),
-    radial-gradient(circle at 90% 70%, rgba(230, 0, 18, 0.15) 0%, transparent 50%),
-    radial-gradient(circle, rgba(0, 0, 0, 0.6) 1.5px, transparent 1.5px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 16px 16px;
-  background-attachment: fixed;
-  color: #ffffff;
-  min-height: 100vh;
-}
-
-/* Authentic Halftone Dots Overlay */
-.p5-halftone-heavy {
-  background-image: radial-gradient(circle, #000000 2px, transparent 2px);
-  background-size: 12px 12px;
-}
-
-.p5-halftone-red {
-  background-image: radial-gradient(circle, rgba(230, 0, 18, 0.45) 2px, transparent 2px);
-  background-size: 14px 14px;
-}
-
-.p5-halftone-white {
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.25) 1.5px, transparent 1.5px);
-  background-size: 10px 10px;
-}
-
-/* ===== TYPOGRAPHY ===== */
 * {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
-  color: #ffffff;
-  font-family: var(--font-inter), 'Inter', system-ui, sans-serif;
-  overflow-x: hidden;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    var(--font-inter), "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
-  background: #0a0a0c;
-}
-
-/* P5 Joker Hatty Font Utility */
-.font-p5 {
-  font-family: 'P5Hatty', var(--font-bebas), Impact, sans-serif;
-  letter-spacing: 0.04em;
-}
-
-.p5-title-skew {
-  font-family: 'P5Hatty', var(--font-bebas), Impact, sans-serif;
-  transform: skewX(-10deg);
-  display: inline-block;
-  letter-spacing: 0.05em;
-}
-
-/* Persona 5 Cutout Letter Tiles (Just like the reference image "PERSONA") */
-.p5-cutout-tile {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: #000000;
-  color: #ffffff;
-  border: 3px solid #ffffff;
-  box-shadow: 4px 4px 0px #000000, 6px 6px 0px #e60012;
-  font-family: 'P5Hatty', var(--font-bebas), Impact, sans-serif;
-  font-size: 2.25rem;
-  line-height: 1;
-  padding: 8px 14px;
-  user-select: none;
-  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.p5-cutout-tile:hover {
-  transform: scale(1.15) rotate(0deg) !important;
-  background: #e60012;
-  border-color: #000000;
-  box-shadow: 6px 6px 0px #ffffff, 8px 8px 0px #000000;
-  z-index: 20;
-}
-
-.p5-cutout-tile-white {
-  background: #ffffff;
-  color: #000000;
-  border: 3px solid #000000;
-  box-shadow: 4px 4px 0px #000000, 6px 6px 0px #e60012;
-}
-
-.p5-cutout-tile-red {
-  background: #e60012;
-  color: #ffffff;
-  border: 3px solid #000000;
-  box-shadow: 4px 4px 0px #ffffff, 6px 6px 0px #000000;
-}
-
-/* Persona 5 Jagged Lightning / Banner (Like "STREAM PACKAGE" in reference image) */
-.p5-lightning-banner {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: #000000;
-  color: #ffffff;
-  border: 3px solid #ffffff;
-  box-shadow: 6px 6px 0px #e60012, 10px 10px 0px #000000;
-  padding: 10px 32px;
-  font-family: 'P5Hatty', var(--font-bebas), Impact, sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  clip-path: polygon(
-    0% 20%, 
-    6% 0%, 
-    100% 0%, 
-    94% 45%, 
-    100% 80%, 
-    92% 100%, 
-    4% 100%, 
-    8% 60%
-  );
-  transform: skewX(-8deg) rotate(-2deg);
-}
-
-/* Ripped / Torn Paper Divider (Top and Bottom of Red Zone) */
-.p5-torn-top {
-  position: relative;
-  width: 100%;
-  height: 28px;
-  background-color: #ffffff;
-  clip-path: polygon(
-    0% 100%, 
-    3% 40%, 6% 85%, 10% 25%, 14% 90%, 18% 30%, 22% 80%, 
-    27% 20%, 31% 85%, 36% 35%, 41% 95%, 46% 25%, 51% 90%, 
-    56% 30%, 61% 80%, 66% 25%, 71% 85%, 76% 20%, 81% 90%, 
-    86% 30%, 91% 85%, 95% 40%, 100% 100%
-  );
-}
-
-.p5-torn-bottom {
-  position: relative;
-  width: 100%;
-  height: 28px;
-  background-color: #ffffff;
-  clip-path: polygon(
-    0% 0%, 
-    4% 75%, 8% 20%, 12% 80%, 16% 15%, 21% 70%, 26% 25%, 
-    30% 85%, 35% 20%, 40% 75%, 45% 15%, 50% 85%, 55% 25%, 
-    60% 80%, 65% 15%, 70% 75%, 75% 20%, 80% 85%, 85% 30%, 
-    90% 80%, 95% 25%, 100% 0%
-  );
-}
-
-/* ===== PERSONA 5 BUTTONS ===== */
-.p5-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 30px;
-  background: #e60012;
-  color: #ffffff;
-  font-family: 'P5Hatty', var(--font-bebas), Impact, sans-serif;
-  font-size: 1.35rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border: 3px solid #000000;
-  box-shadow: 6px 6px 0px #ffffff, 9px 9px 0px #000000;
-  transform: skewX(-10deg);
-  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  cursor: pointer;
-  user-select: none;
-}
-
-.p5-btn > * {
-  transform: skewX(10deg);
-}
-
-.p5-btn:hover {
-  background: #ffffff;
-  color: #000000;
-  border-color: #000000;
-  box-shadow: 8px 8px 0px #e60012, 12px 12px 0px #000000;
-  transform: translate(-3px, -3px) skewX(-10deg);
-}
-
-.p5-btn:active {
-  transform: translate(2px, 2px) skewX(-10deg);
-  box-shadow: 3px 3px 0px #000000;
-}
-
-.p5-btn-black {
-  background: #000000;
-  color: #ffffff;
-  border: 3px solid #ffffff;
-  box-shadow: 6px 6px 0px #e60012, 9px 9px 0px #000000;
-}
-
-.p5-btn-black:hover {
-  background: #e60012;
-  color: #ffffff;
-  border-color: #ffffff;
-  box-shadow: 8px 8px 0px #ffe600, 12px 12px 0px #000000;
-}
-
-.section-label {
-  font-family: 'P5Hatty', var(--font-bebas), Impact, sans-serif;
-  font-size: 1.15rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: #ffe600;
-  background: #000000;
-  border: 2px solid #e60012;
-  padding: 4px 16px;
-  display: inline-block;
-  transform: skewX(-12deg);
-  box-shadow: 4px 4px 0px #e60012;
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: #0a0a0c;
-  border-left: 2px solid #202026;
-}
-::-webkit-scrollbar-thumb {
-  background: #e60012;
-  border: 2px solid #000;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #ff1a2b;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background: #e60012;
+  background: #1d1d1f;
   color: #ffffff;
+}
+
+/* Light subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f5f7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d2d2d7;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a6;
+}
+
+/* ===== ADMIN PORTAL COMPATIBILITY UTILITIES ===== */
+.bg-mograph-theme {
+  background: #0b0b0e;
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #ffffff 0%, #a1a1aa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.btn-mograph {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  background: var(--accent-primary);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-mograph:hover {
+  background: var(--accent-secondary);
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

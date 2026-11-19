@@ -1,4 +1,4 @@
-import { Inter, Outfit, Bebas_Neue } from "next/font/google";
+import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -13,21 +13,22 @@ const outfit = Outfit({
   display: "swap",
 });
 
-const bebas = Bebas_Neue({
-  weight: "400",
-  variable: "--font-bebas",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 export const metadata = {
-  title: "KIDOSKIEE ★ PHANTOM AMV EDITOR",
+  title: "KIDOSKIEE — AMV Editor & Motion Designer",
   description:
-    "Portfolio of KID — AMV Editor & Motion Designer. Stealing hearts with cinematic Anime Music Videos and high-octane motion graphics.",
-  keywords: ["AMV Editor", "Motion Designer", "Persona 5", "Anime Music Video", "Video Editing", "Motion Graphics"],
+    "Portfolio of KIDOSKIEE — AMV editor and motion designer crafting clean edits, visual effects, and After Effects project packs.",
+  keywords: [
+    "AMV Editor",
+    "Motion Designer",
+    "After Effects",
+    "Project Pack",
+    "Anime Music Video",
+    "Video Editing",
+  ],
   openGraph: {
-    title: "KIDOSKIEE ★ PHANTOM AMV EDITOR",
-    description: "Cinematic Anime Music Videos, motion graphics, and visual effects that steal hearts.",
+    title: "KIDOSKIEE — AMV Editor & Motion Designer",
+    description:
+      "Clean anime music videos, kinetic motion design, and downloadable After Effects project files.",
     type: "website",
   },
 };
@@ -36,14 +37,15 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${outfit.variable} ${bebas.variable}`}
-      style={{ fontFamily: "var(--font-inter), system-ui, sans-serif" }}
+      className={`${inter.variable} ${outfit.variable} scroll-smooth`}
+      style={{
+        fontFamily:
+          '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-inter), "Helvetica Neue", Arial, sans-serif',
+      }}
     >
-      <body className="bg-p5-theme h-screen flex flex-col relative overflow-hidden text-white">
+      <body className="min-h-screen bg-white text-[#1d1d1f] antialiased selection:bg-[#1d1d1f] selection:text-white">
         {children}
       </body>
     </html>
   );
 }
-
-
