@@ -72,7 +72,7 @@ export default function AboutSkills() {
   return (
     <section
       id="skills"
-      className="bg-white py-20 sm:py-28 lg:py-32 px-5 sm:px-8"
+      className="bg-transparent py-20 sm:py-28 lg:py-32 px-5 sm:px-8"
     >
       <div className="max-w-[1080px] mx-auto">
         {/* Section Header */}
@@ -96,7 +96,7 @@ export default function AboutSkills() {
           </p>
         </motion.div>
 
-        {/* Apple Bento Grid */}
+        {/* 3D Liquid Glass Bento Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-5">
           {SKILLS.map((skill, idx) => (
             <motion.div
@@ -109,25 +109,33 @@ export default function AboutSkills() {
                 delay: Math.min(idx * 0.06, 0.36),
                 ease: EASE_APPLE,
               }}
-              className={`${skill.span} bg-[#f5f5f7] rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 border border-black/[0.04] hover:bg-[#efeff2] transition-colors flex flex-col justify-between gap-5`}
+              className={`${skill.span} liquid-bubble ${
+                skill.featured ? "g-ring" : "g-ring-soft"
+              } rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 flex flex-col justify-between gap-5`}
             >
-              <div>
+              <div className="relative z-10">
                 <div className="flex items-center justify-between gap-3 mb-4">
-                  <span className="text-[11px] font-medium text-[#6e6e73] bg-white px-2.5 py-1 rounded-full border border-black/[0.05]">
+                  <span className="text-[11px] font-medium text-[#6e6e73] liquid-bubble-inner px-3 py-1 rounded-full">
                     {skill.meta}
                   </span>
                 </div>
 
-                <h3
-                  className={`${
-                    skill.featured
-                      ? "text-2xl sm:text-[28px]"
-                      : "text-xl sm:text-[22px]"
-                  } font-semibold tracking-[-0.025em] text-[#1d1d1f]`}
-                >
-                  {skill.title}
-                </h3>
-                <p className="text-sm font-medium text-[#1d1d1f]/80 mt-1">
+                <div className="flex items-center gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="w-1 h-6 rounded-full bg-white shadow-[0_0_10px_rgba(66,133,244,0.55)] shrink-0"
+                  />
+                  <h3
+                    className={`${
+                      skill.featured
+                        ? "text-2xl sm:text-[28px]"
+                        : "text-xl sm:text-[22px]"
+                    } font-semibold tracking-[-0.025em] text-[#1d1d1f]`}
+                  >
+                    {skill.title}
+                  </h3>
+                </div>
+                <p className="text-sm font-medium text-[#1d1d1f]/80 mt-1.5">
                   {skill.subtitle}
                 </p>
                 <p className="text-xs sm:text-[13px] text-[#6e6e73] leading-relaxed mt-3 max-w-xl">
@@ -135,15 +143,18 @@ export default function AboutSkills() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-1.5">
-                {skill.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-[11px] font-medium text-[#1d1d1f]/80 bg-white px-2.5 py-1 rounded-full border border-black/[0.05]"
-                  >
-                    {tag}
-                  </span>
-                ))}
+              <div className="relative z-10 flex flex-col gap-3.5">
+                <div aria-hidden="true" className="liquid-divider" />
+                <div className="flex flex-wrap gap-1.5">
+                  {skill.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-[11px] font-medium text-[#1d1d1f]/80 liquid-bubble-inner px-2.5 py-1 rounded-full"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
             </motion.div>
           ))}
@@ -158,28 +169,37 @@ export default function AboutSkills() {
               delay: 0.36,
               ease: EASE_APPLE,
             }}
-            className="lg:col-span-3 bg-[#f5f5f7] rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 border border-black/[0.04] hover:bg-[#efeff2] transition-colors flex flex-col justify-between gap-5"
+            className="lg:col-span-3 liquid-bubble g-ring-soft rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 flex flex-col justify-between gap-5"
           >
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-[11px] font-medium text-[#6e6e73] bg-white px-2.5 py-1 rounded-full border border-black/[0.05]">
+            <div className="relative z-10 flex items-center justify-between gap-3">
+              <span className="text-[11px] font-medium text-[#6e6e73] liquid-bubble-inner px-3 py-1 rounded-full">
                 Off the Timeline
               </span>
-              <span className="text-[11px] font-medium text-[#1d1d1f]/80 bg-white px-2.5 py-1 rounded-full border border-black/[0.05]">
+              <span className="text-[11px] font-medium text-[#1d1d1f]/80 liquid-bubble-inner px-3 py-1 rounded-full">
                 232 ★
               </span>
             </div>
 
-            <div>
-              <h3 className="text-xl sm:text-[22px] font-semibold tracking-[-0.025em] text-[#1d1d1f]">
-                Mythic Immortal
-              </h3>
-              <p className="text-sm font-medium text-[#1d1d1f]/80 mt-1">
-                232 Stars Peak · Mobile Legends
-              </p>
-              <p className="text-xs sm:text-[13px] text-[#6e6e73] leading-relaxed mt-3">
-                Competitive peak rank outside of motion work — macro discipline
-                and split-second timing.
-              </p>
+            <div className="relative z-10 flex flex-col gap-3">
+              <div aria-hidden="true" className="liquid-divider" />
+              <div>
+                <div className="flex items-center gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="w-1 h-6 rounded-full bg-white shadow-[0_0_10px_rgba(251,188,5,0.65)] shrink-0"
+                  />
+                  <h3 className="text-xl sm:text-[22px] font-semibold tracking-[-0.025em] text-[#1d1d1f]">
+                    Mythic Immortal
+                  </h3>
+                </div>
+                <p className="text-sm font-medium text-[#1d1d1f]/80 mt-1.5">
+                  232 Stars Peak · Mobile Legends
+                </p>
+                <p className="text-xs sm:text-[13px] text-[#6e6e73] leading-relaxed mt-3">
+                  Competitive peak rank outside of motion work — macro
+                  discipline and split-second timing.
+                </p>
+              </div>
             </div>
           </motion.div>
         </div>

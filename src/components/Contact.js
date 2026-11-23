@@ -107,7 +107,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="bg-white py-20 sm:py-28 lg:py-32 px-5 sm:px-8"
+      className="bg-transparent py-20 sm:py-28 lg:py-32 px-5 sm:px-8"
     >
       <div className="max-w-[760px] mx-auto">
         {/* Section Header */}
@@ -130,118 +130,143 @@ export default function Contact() {
           </p>
         </motion.div>
 
-        {/* Clean Profile Card */}
+        {/* 3D Water-Bubble Glass Window Panel */}
         <motion.div
           initial={{ opacity: 0, y: 28, scale: 0.985 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.6, ease: EASE_APPLE }}
-          className="rounded-[28px] sm:rounded-[32px] bg-[#f5f5f7] p-6 sm:p-8 border border-black/[0.05]"
+          className="rounded-[28px] sm:rounded-[32px] p-6 sm:p-8 liquid-bubble g-ring"
         >
-          {/* Top Profile Row */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <img
-                src="/profile.png"
-                alt="KIDOSKIEE"
-                className="w-16 h-16 rounded-full object-cover ring-1 ring-black/10 shrink-0"
-              />
-              <div>
-                <h3 className="text-xl sm:text-2xl font-semibold tracking-[-0.025em] text-[#1d1d1f]">
-                  KIDOSKIEE
-                </h3>
-                <p className="text-xs sm:text-sm text-[#6e6e73]">
-                  AMV Editor · Motion Designer
-                </p>
+          <div className="relative z-10">
+            {/* Window Header Bar with Water-Droplet Beads */}
+            <div className="flex items-center justify-between mb-5">
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#EA4335] liquid-bead liquid-bead-shift" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#FBBC05] liquid-bead liquid-bead-shift" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#34A853] liquid-bead liquid-bead-shift" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#4285F4] liquid-bead liquid-bead-shift" />
               </div>
+              <span className="text-[10px] sm:text-[11px] font-medium tracking-[0.08em] text-[#6e6e73]">
+                CONTACT · DIRECT
+              </span>
             </div>
 
-            <div className="inline-flex items-center gap-2 self-start sm:self-center bg-white px-3.5 py-1.5 rounded-full border border-black/[0.06] text-xs font-medium text-[#1d1d1f]">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span>Open for commissions</span>
-            </div>
-          </div>
-
-          {/* Compact Spotify Strip */}
-          <motion.a
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.15 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: EASE_APPLE }}
-            href={spotifyLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-white rounded-2xl p-3.5 border border-black/[0.05] hover:border-black/15 transition-colors flex items-center gap-3.5 my-6 group"
-          >
-            <img
-              src="/spotify-cover.jpg"
-              onError={(e) => {
-                e.currentTarget.onerror = null;
-                e.currentTarget.src = "/profile.png";
-              }}
-              alt="Japanese Lofi Vibe"
-              className="w-12 h-12 rounded-xl object-cover shrink-0 bg-[#f5f5f7]"
-            />
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center justify-between gap-2">
-                <p className="text-xs sm:text-sm font-semibold text-[#1d1d1f] truncate">
-                  Japanese Lofi Vibe
-                </p>
-                <span className="text-[10px] font-medium text-[#86868b] shrink-0">
-                  Spotify
-                </span>
-              </div>
-              <p className="text-[11px] text-[#6e6e73] truncate">
-                Ambient Playlist
-              </p>
-              <div className="mt-2 flex items-center gap-2">
-                <span className="text-[10px] text-[#86868b] tabular-nums">
-                  {formatTime(elapsed)}
-                </span>
-                <div className="flex-1 h-1 bg-[#e5e5ea] rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-[#1d1d1f] rounded-full transition-all duration-1000 linear"
-                    style={{ width: `${(elapsed / 191) * 100}%` }}
+            {/* Top Profile Row */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <div className="p-[2px] rounded-full g-ring shrink-0">
+                  <img
+                    src="/profile.png"
+                    alt="KIDOSKIEE"
+                    className="w-16 h-16 rounded-full object-cover block"
                   />
                 </div>
-                <span className="text-[10px] text-[#86868b] tabular-nums">
-                  03:11
-                </span>
+                <div>
+                  <h3 className="text-xl sm:text-2xl font-semibold tracking-[-0.025em] text-[#1d1d1f]">
+                    KIDOSKIEE
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#6e6e73]">
+                    AMV Editor · Motion Designer
+                  </p>
+                </div>
+              </div>
+
+              <div className="inline-flex items-center gap-2 self-start sm:self-center liquid-bubble-inner px-3.5 py-1.5 rounded-full text-xs font-medium text-[#1d1d1f]">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 liquid-bead" />
+                <span>Open for commissions</span>
               </div>
             </div>
-            <ArrowUpRight className="w-4 h-4 text-[#86868b] group-hover:text-[#1d1d1f] transition-colors shrink-0" />
-          </motion.a>
 
-          {/* Monochrome Social Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
-            {dynamicLinks.map((link, idx) => (
-              <motion.a
-                key={link.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.15 }}
-                transition={{
-                  duration: 0.45,
-                  delay: 0.08 + idx * 0.05,
-                  ease: EASE_APPLE,
+            <div aria-hidden="true" className="liquid-divider my-5" />
+
+            {/* Compact Spotify Strip */}
+            <motion.a
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.15 }}
+              transition={{ duration: 0.5, delay: 0.08, ease: EASE_APPLE }}
+              href={spotifyLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="liquid-bubble-inner g-ring-hover rounded-2xl p-3.5 flex items-center gap-3.5 group"
+            >
+              <span
+                aria-hidden="true"
+                className="w-1 h-8 rounded-full bg-white shadow-[0_0_10px_rgba(52,168,83,0.7)] shrink-0"
+              />
+              <img
+                src="/spotify-cover.jpg"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = "/profile.png";
                 }}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                id={`social-icon-${link.id}`}
-                className="group bg-white hover:bg-[#1d1d1f] hover:text-white text-[#1d1d1f] rounded-2xl px-4 py-3.5 border border-black/[0.06] transition-all duration-200 flex items-center justify-between min-h-[48px]"
-              >
-                <span className="flex items-center gap-2.5 min-w-0">
-                  <span className="text-[#6e6e73] group-hover:text-white transition-colors">
-                    {link.icon}
+                alt="Japanese Lofi Vibe"
+                className="w-12 h-12 rounded-xl object-cover shrink-0 bg-white/60"
+              />
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs sm:text-sm font-semibold text-[#1d1d1f] truncate">
+                    Japanese Lofi Vibe
+                  </p>
+                  <span className="text-[10px] font-medium text-[#86868b] shrink-0">
+                    Spotify
                   </span>
-                  <span className="text-xs sm:text-[13px] font-medium truncate">
-                    {link.label}
+                </div>
+                <p className="text-[11px] text-[#6e6e73] truncate">
+                  Ambient Playlist
+                </p>
+                <div className="mt-2 flex items-center gap-2">
+                  <span className="text-[10px] text-[#86868b] tabular-nums">
+                    {formatTime(elapsed)}
                   </span>
-                </span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#86868b] group-hover:text-white/80 shrink-0 transition-colors" />
-              </motion.a>
-            ))}
+                  <div className="flex-1 h-1 bg-black/10 rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-[#1d1d1f] rounded-full transition-all duration-1000 linear"
+                      style={{ width: `${(elapsed / 191) * 100}%` }}
+                    />
+                  </div>
+                  <span className="text-[10px] text-[#86868b] tabular-nums">
+                    03:11
+                  </span>
+                </div>
+              </div>
+              <ArrowUpRight className="w-4 h-4 text-[#86868b] group-hover:text-[#1d1d1f] transition-colors shrink-0" />
+            </motion.a>
+
+            <div aria-hidden="true" className="liquid-divider my-5" />
+
+            {/* Translucent Liquid Bubble Social Grid */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+              {dynamicLinks.map((link, idx) => (
+                <motion.a
+                  key={link.id}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: false, amount: 0.15 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: 0.08 + idx * 0.05,
+                    ease: EASE_APPLE,
+                  }}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id={`social-icon-${link.id}`}
+                  className="group liquid-bubble-inner g-ring-hover text-[#1d1d1f] rounded-2xl px-4 py-3.5 transition-all duration-200 flex items-center justify-between min-h-[48px]"
+                >
+                  <span className="flex items-center gap-2.5 min-w-0">
+                    <span className="text-[#6e6e73] group-hover:text-[#1d1d1f] transition-colors">
+                      {link.icon}
+                    </span>
+                    <span className="text-xs sm:text-[13px] font-medium truncate">
+                      {link.label}
+                    </span>
+                  </span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#86868b] group-hover:text-[#1d1d1f] shrink-0 transition-colors" />
+                </motion.a>
+              ))}
+            </div>
           </div>
         </motion.div>
       </div>
