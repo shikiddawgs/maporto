@@ -18,15 +18,18 @@ export default function Home() {
         <GoogleEdgeAura />
         <Navbar />
 
-        <main id="top" className="relative z-10 min-h-screen bg-transparent text-[#1d1d1f]">
+        <main
+          id="top"
+          className="relative z-10 min-h-screen bg-transparent text-[#1d1d1f]"
+        >
           <Hero />
           <Portfolio />
           <AboutSkills />
           <AboutTimeline />
           <Contact />
 
-          <footer className="px-4 sm:px-8 pb-8 pt-4">
-            <div className="max-w-[1080px] mx-auto rounded-[28px] liquid-bubble g-ring-soft px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6e6e73]">
+          <footer className="border-t border-black/[0.06] bg-[#f5f5f7]/70 py-10 px-5 sm:px-8">
+            <div className="max-w-[1080px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6e6e73]">
               <p>
                 © {new Date().getFullYear()} KIDOSKIEE · AMV Editor &amp; Motion
                 Designer

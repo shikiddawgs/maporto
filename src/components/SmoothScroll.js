@@ -1,45 +1,48 @@
 "use client";
 
-import { useEffect } from 'react';
-import Lenis from 'lenis';
+import { useEffect } from "react";
+import Lenis from "lenis";
 
 export default function SmoothScroll({ children }) {
   useEffect(() => {
-    // Detect mobile/touch devices — skip Lenis for native 60/120Hz smooth scrolling
-    const isTouchDevice =
-      'ontouchstart' in window ||
-      navigator.maxTouchPoints > 0 ||
-      window.matchMedia('(pointer: coarse)').matches;
-
-    if (isTouchDevice) {
-      // On mobile, native scroll is already hardware-accelerated and buttery smooth.
-      // Lenis JS-driven scroll hijacking causes jank on touch devices.
+    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+    if (isCoarsePointer) {
       return;
     }
 
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
+      lerp: 0.115,
+      orientation: "vertical",
+      gestureOrientation: "vertical",
       smoothWheel: true,
-      wheelMultiplier: 1,
+      wheelMultiplier: 0.95,
       smoothTouch: false,
-      touchMultiplier: 1,
-      infinite: false,
+      autoRaf: true,
     });
 
-    // Expose globally so lightbox can stop/start scroll
     window.__lenis = lenis;
 
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
+    const handleAnchorClick = (e) => {
+      const anchor = e.target.closest('a[href^="#"]');
+      if (!anchor) return;
+      const hash = anchor.getAttribute("href");
+      if (!hash || hash === "#") return;
 
-    requestAnimationFrame(raf);
+      e.preventDefault();
+      if (hash === "#top") {
+        lenis.scrollTo(0);
+        return;
+      }
+      const target = document.querySelector(hash);
+      if (target) {
+        lenis.scrollTo(target, { offset: -56 });
+      }
+    };
+
+    document.addEventListener("click", handleAnchorClick);
 
     return () => {
+      document.removeEventListener("click", handleAnchorClick);
       lenis.destroy();
       window.__lenis = null;
     };

@@ -14,21 +14,27 @@ const outfit = Outfit({
 });
 
 export const metadata = {
-  title: "KIDOSKIEE — AMV Editor & Motion Designer",
+  title: "Kidoskie — Portfolio",
+  icons: {
+    icon: "/kk-icon.png?v=2",
+    shortcut: "/kk-icon.png?v=2",
+    apple: "/kk-icon.png?v=2",
+  },
   description:
-    "Portfolio of KIDOSKIEE — AMV editor and motion designer crafting clean edits, visual effects, and After Effects project packs.",
+    "Portfolio of KIDOSKIEE — AMV editor, Figma UI/UX & graphic designer, and web creator crafting clean edits, .aep project packs, and modern web interfaces.",
   keywords: [
     "AMV Editor",
-    "Motion Designer",
+    "Web Designer",
+    "Figma",
+    "UI/UX Design",
     "After Effects",
     "Project Pack",
-    "Anime Music Video",
     "Video Editing",
   ],
   openGraph: {
-    title: "KIDOSKIEE — AMV Editor & Motion Designer",
+    title: "Kidoskie — Portfolio",
     description:
-      "Clean anime music videos, kinetic motion design, and downloadable After Effects project files.",
+      "AMV edits, downloadable After Effects project files, Figma web design, and modern frontend builds.",
     type: "website",
   },
 };
@@ -37,7 +43,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${outfit.variable} scroll-smooth`}
+      className={`${inter.variable} ${outfit.variable}`}
       style={{
         fontFamily:
           '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-inter), "Helvetica Neue", Arial, sans-serif',

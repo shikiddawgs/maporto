@@ -58,12 +58,12 @@ const INITIAL_SOCIAL_LINKS = [
     ),
   },
   {
-    id: "roblox",
-    label: "Roblox",
-    href: "https://www.roblox.com/users/profile",
+    id: "sociabuzz",
+    label: "SociaBuzz",
+    href: "https://sociabuzz.com/kidoskiee",
     icon: (
-      <svg viewBox="0 0 512 512" fill="currentColor" className="w-4 h-4 shrink-0">
-        <path d="M118.9 0L0 393.2 393.1 512 512 118.8 118.9 0zm167 337.9l-97.5-25.5 25.5-97.5 97.5 25.5-25.5 97.5z" />
+      <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 shrink-0">
+        <path d="M12 2C6.477 2 2 6.02 2 10.98c0 2.79 1.418 5.284 3.648 6.93-.21 1.363-.803 2.578-1.564 3.437a.5.5 0 0 0 .426.826c1.92-.232 3.748-.915 5.107-1.916.77.152 1.571.233 2.383.233 5.523 0 10-4.02 10-8.98S17.523 2 12 2zm0 4.25a4.73 4.73 0 0 1 4.73 4.73A4.73 4.73 0 0 1 12 15.71a4.73 4.73 0 0 1-4.73-4.73A4.73 4.73 0 0 1 12 6.25zm0 2.1a2.63 2.63 0 1 0 0 5.26 2.63 2.63 0 0 0 0-5.26z" />
       </svg>
     ),
   },
@@ -75,11 +75,58 @@ function formatTime(seconds) {
   return `${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}`;
 }
 
-export default function Contact() {
-  const [dynamicLinks, setDynamicLinks] = useState(INITIAL_SOCIAL_LINKS);
+function SpotifyProgressBar() {
   const [elapsed, setElapsed] = useState(16);
 
   useEffect(() => {
+    const interval = setInterval(() => {
+      setElapsed((prev) => (prev >= 191 ? 0 : prev + 1));
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="mt-2 flex items-center gap-2">
+      <span className="text-[10px] text-[#86868b] tabular-nums">
+        {formatTime(elapsed)}
+      </span>
+      <div className="flex-1 h-1 bg-black/10 rounded-full overflow-hidden">
+        <div
+          className="h-full bg-[#1d1d1f] rounded-full transition-all duration-1000 linear"
+          style={{ width: `${(elapsed / 191) * 100}%` }}
+        />
+      </div>
+      <span className="text-[10px] text-[#86868b] tabular-nums">03:11</span>
+    </div>
+  );
+}
+
+export default function Contact() {
+  const [dynamicLinks, setDynamicLinks] = useState(INITIAL_SOCIAL_LINKS);
+  const [profile, setProfile] = useState({
+    name: "KIDOSKIEE",
+    role: "AMV Editor · Web & UI Designer",
+    avatarUrl: "/profile.png",
+    spotifyTitle: "",
+    spotifySubtitle: "",
+  });
+
+  useEffect(() => {
+    fetch("/api/profile")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data) return;
+        setProfile((prev) => ({
+          ...prev,
+          name: data.name || prev.name,
+          role: data.role ?? prev.role,
+          avatarUrl: data.avatarUrl || prev.avatarUrl,
+          spotifyTitle: data.spotifyTitle ?? "",
+          spotifySubtitle: data.spotifySubtitle ?? "",
+        }));
+      })
+      .catch(() => {});
+
     fetch("/api/socials")
       .then((r) => r.json())
       .then((data) => {
@@ -91,13 +138,6 @@ export default function Contact() {
         setDynamicLinks(merged);
       })
       .catch(() => {});
-  }, []);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setElapsed((prev) => (prev >= 191 ? 0 : prev + 1));
-    }, 1000);
-    return () => clearInterval(interval);
   }, []);
 
   const spotifyLink =
@@ -115,7 +155,7 @@ export default function Contact() {
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.15 }}
-          transition={{ duration: 0.6, ease: EASE_APPLE }}
+          transition={{ duration: 0.55, ease: EASE_APPLE }}
           className="text-center mb-10 sm:mb-12"
         >
           <p className="text-xs sm:text-[13px] font-medium text-[#6e6e73] mb-2">
@@ -125,148 +165,100 @@ export default function Contact() {
             Let&apos;s work together.
           </h2>
           <p className="text-sm sm:text-[15px] text-[#6e6e73] mt-3 max-w-md mx-auto leading-relaxed">
-            Reach out on Discord or Instagram for commissions, collaborations, or
-            After Effects project files.
+            Reach out on Discord or Instagram for paid edits, web design
+            collaborations, or After Effects project files.
           </p>
         </motion.div>
 
-        {/* 3D Water-Bubble Glass Window Panel */}
+        {/* Clean Apple Profile Card */}
         <motion.div
-          initial={{ opacity: 0, y: 28, scale: 0.985 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.15 }}
-          transition={{ duration: 0.6, ease: EASE_APPLE }}
-          className="rounded-[28px] sm:rounded-[32px] p-6 sm:p-8 liquid-bubble g-ring"
+          transition={{ duration: 0.5, ease: EASE_APPLE }}
+          className="rounded-[28px] sm:rounded-[32px] apple-card-subtle p-6 sm:p-8"
         >
-          <div className="relative z-10">
-            {/* Window Header Bar with Water-Droplet Beads */}
-            <div className="flex items-center justify-between mb-5">
-              <div className="flex items-center gap-1.5" aria-hidden="true">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#EA4335] liquid-bead liquid-bead-shift" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#FBBC05] liquid-bead liquid-bead-shift" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#34A853] liquid-bead liquid-bead-shift" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#4285F4] liquid-bead liquid-bead-shift" />
-              </div>
-              <span className="text-[10px] sm:text-[11px] font-medium tracking-[0.08em] text-[#6e6e73]">
-                CONTACT · DIRECT
-              </span>
-            </div>
-
-            {/* Top Profile Row */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex items-center gap-4">
-                <div className="p-[2px] rounded-full g-ring shrink-0">
-                  <img
-                    src="/profile.png"
-                    alt="KIDOSKIEE"
-                    className="w-16 h-16 rounded-full object-cover block"
-                  />
-                </div>
-                <div>
-                  <h3 className="text-xl sm:text-2xl font-semibold tracking-[-0.025em] text-[#1d1d1f]">
-                    KIDOSKIEE
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#6e6e73]">
-                    AMV Editor · Motion Designer
-                  </p>
-                </div>
-              </div>
-
-              <div className="inline-flex items-center gap-2 self-start sm:self-center liquid-bubble-inner px-3.5 py-1.5 rounded-full text-xs font-medium text-[#1d1d1f]">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 liquid-bead" />
-                <span>Open for commissions</span>
-              </div>
-            </div>
-
-            <div aria-hidden="true" className="liquid-divider my-5" />
-
-            {/* Compact Spotify Strip */}
-            <motion.a
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.15 }}
-              transition={{ duration: 0.5, delay: 0.08, ease: EASE_APPLE }}
-              href={spotifyLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="liquid-bubble-inner g-ring-hover rounded-2xl p-3.5 flex items-center gap-3.5 group"
-            >
-              <span
-                aria-hidden="true"
-                className="w-1 h-8 rounded-full bg-white shadow-[0_0_10px_rgba(52,168,83,0.7)] shrink-0"
-              />
+          {/* Top Profile Row */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
               <img
-                src="/spotify-cover.jpg"
-                onError={(e) => {
-                  e.currentTarget.onerror = null;
-                  e.currentTarget.src = "/profile.png";
-                }}
-                alt="Japanese Lofi Vibe"
-                className="w-12 h-12 rounded-xl object-cover shrink-0 bg-white/60"
+                src={profile.avatarUrl}
+                alt={profile.name}
+                className="w-16 h-16 rounded-full object-cover ring-1 ring-black/10 shrink-0"
               />
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs sm:text-sm font-semibold text-[#1d1d1f] truncate">
-                    Japanese Lofi Vibe
-                  </p>
-                  <span className="text-[10px] font-medium text-[#86868b] shrink-0">
-                    Spotify
-                  </span>
-                </div>
-                <p className="text-[11px] text-[#6e6e73] truncate">
-                  Ambient Playlist
+              <div>
+                <h3 className="text-xl sm:text-2xl font-semibold tracking-[-0.025em] text-[#1d1d1f]">
+                  {profile.name}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#6e6e73]">
+                  {profile.role}
                 </p>
-                <div className="mt-2 flex items-center gap-2">
-                  <span className="text-[10px] text-[#86868b] tabular-nums">
-                    {formatTime(elapsed)}
-                  </span>
-                  <div className="flex-1 h-1 bg-black/10 rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-[#1d1d1f] rounded-full transition-all duration-1000 linear"
-                      style={{ width: `${(elapsed / 191) * 100}%` }}
-                    />
-                  </div>
-                  <span className="text-[10px] text-[#86868b] tabular-nums">
-                    03:11
-                  </span>
-                </div>
               </div>
-              <ArrowUpRight className="w-4 h-4 text-[#86868b] group-hover:text-[#1d1d1f] transition-colors shrink-0" />
-            </motion.a>
-
-            <div aria-hidden="true" className="liquid-divider my-5" />
-
-            {/* Translucent Liquid Bubble Social Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
-              {dynamicLinks.map((link, idx) => (
-                <motion.a
-                  key={link.id}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: false, amount: 0.15 }}
-                  transition={{
-                    duration: 0.45,
-                    delay: 0.08 + idx * 0.05,
-                    ease: EASE_APPLE,
-                  }}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  id={`social-icon-${link.id}`}
-                  className="group liquid-bubble-inner g-ring-hover text-[#1d1d1f] rounded-2xl px-4 py-3.5 transition-all duration-200 flex items-center justify-between min-h-[48px]"
-                >
-                  <span className="flex items-center gap-2.5 min-w-0">
-                    <span className="text-[#6e6e73] group-hover:text-[#1d1d1f] transition-colors">
-                      {link.icon}
-                    </span>
-                    <span className="text-xs sm:text-[13px] font-medium truncate">
-                      {link.label}
-                    </span>
-                  </span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#86868b] group-hover:text-[#1d1d1f] shrink-0 transition-colors" />
-                </motion.a>
-              ))}
             </div>
+
+            <div className="inline-flex items-center gap-2 self-start sm:self-center bg-white px-3.5 py-1.5 rounded-full border border-black/[0.06] text-xs font-medium text-[#1d1d1f]">
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              <span>Open for commissions</span>
+            </div>
+          </div>
+
+          {/* Compact Spotify Strip */}
+          <a
+            href={spotifyLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-white rounded-2xl p-3.5 border border-black/[0.05] hover:border-black/15 transition-colors flex items-center gap-3.5 my-6 group"
+          >
+            <img
+              src="/spotify-cover.jpg"
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = profile.avatarUrl || "/profile.png";
+              }}
+              alt={profile.spotifyTitle || "Spotify"}
+              className="w-12 h-12 rounded-xl object-cover shrink-0 bg-[#f5f5f7]"
+            />
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs sm:text-sm font-semibold text-[#1d1d1f] truncate min-h-[1rem]">
+                  {profile.spotifyTitle || ""}
+                </p>
+                <span className="text-[10px] font-medium text-[#86868b] shrink-0">
+                  Spotify
+                </span>
+              </div>
+              {profile.spotifySubtitle ? (
+                <p className="text-[11px] text-[#6e6e73] truncate">
+                  {profile.spotifySubtitle}
+                </p>
+              ) : null}
+              <SpotifyProgressBar />
+            </div>
+            <ArrowUpRight className="w-4 h-4 text-[#86868b] group-hover:text-[#1d1d1f] transition-colors shrink-0" />
+          </a>
+
+          {/* Monochrome Social Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+            {dynamicLinks.map((link) => (
+              <a
+                key={link.id}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                id={`social-icon-${link.id}`}
+                className="group bg-white hover:bg-[#1d1d1f] hover:text-white text-[#1d1d1f] rounded-2xl px-4 py-3.5 border border-black/[0.06] transition-all duration-200 flex items-center justify-between min-h-[48px]"
+              >
+                <span className="flex items-center gap-2.5 min-w-0">
+                  <span className="text-[#6e6e73] group-hover:text-white transition-colors">
+                    {link.icon}
+                  </span>
+                  <span className="text-xs sm:text-[13px] font-medium truncate">
+                    {link.label}
+                  </span>
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#86868b] group-hover:text-white/80 shrink-0 transition-colors" />
+              </a>
+            ))}
           </div>
         </motion.div>
       </div>

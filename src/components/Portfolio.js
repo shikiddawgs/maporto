@@ -12,8 +12,15 @@ import {
 
 const EASE_APPLE = [0.22, 1, 0.36, 1];
 
-function formatPrice(price) {
-  if (!price || price <= 0) return "Free";
+function isShowcaseItem(item) {
+  if (!item) return false;
+  if (item.isShowcase) return true;
+  const cat = (item.category || "").trim().toLowerCase();
+  return (!item.price || Number(item.price) <= 0) && Boolean(cat) && cat !== "amv";
+}
+
+function formatPrice(price, item) {
+  if (!price || price <= 0) return isShowcaseItem(item) ? "Showcase" : "Free";
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
     currency: "IDR",
@@ -22,8 +29,8 @@ function formatPrice(price) {
   }).format(price);
 }
 
-function formatCompactPrice(price) {
-  if (!price || price <= 0) return "Free";
+function formatCompactPrice(price, item) {
+  if (!price || price <= 0) return isShowcaseItem(item) ? "Showcase" : "Free";
   if (price >= 1000) {
     const thousands = price / 1000;
     const formatted = Number.isInteger(thousands)
@@ -31,7 +38,7 @@ function formatCompactPrice(price) {
       : thousands.toFixed(1).replace(/\.0$/, "");
     return `Rp ${formatted}K`;
   }
-  return formatPrice(price);
+  return formatPrice(price, item);
 }
 
 function extractIgHandle(url) {
@@ -93,7 +100,7 @@ export default function Portfolio() {
   const [isReturningToFolder, setIsReturningToFolder] = useState(false);
   const [folderHovered, setFolderHovered] = useState(false);
   const [activeCategory, setActiveCategory] = useState("All");
-  const [flippedId, setFlippedId] = useState(null);
+  const [flippedIds, setFlippedIds] = useState([]);
   const [selectedProject, setSelectedProject] = useState(null);
   const [discordUrl, setDiscordUrl] = useState(
     "https://discord.com/users/1073982991082209330"
@@ -158,21 +165,25 @@ export default function Portfolio() {
 
   const handleOpenFolder = useCallback(() => {
     setFolderHovered(false);
-    setFlippedId(null);
+    setFlippedIds([]);
     setIsReturningToFolder(false);
     setHasOpenedOnce(true);
     setFolderOpen(true);
   }, []);
 
   const handleCloseFolder = useCallback(() => {
-    setFlippedId(null);
+    setFlippedIds([]);
     setHasOpenedOnce(true);
     setIsReturningToFolder(true);
     setFolderOpen(false);
   }, []);
 
   const toggleCardFlip = useCallback((id) => {
-    setFlippedId((prev) => (prev === id ? null : id));
+    setFlippedIds((prev) => {
+      if (prev.includes(id)) return prev.filter((item) => item !== id);
+      if (prev.length >= 2) return [prev[1], id];
+      return [...prev, id];
+    });
   }, []);
 
   const peekVideos = videos.slice(0, 3);
@@ -294,10 +305,10 @@ export default function Portfolio() {
       <div className="max-w-[1080px] mx-auto">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 36, scale: 0.96 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: EASE_APPLE }}
+          transition={{ duration: 0.5, ease: EASE_APPLE }}
           className="mb-10 sm:mb-14 flex flex-col sm:flex-row sm:items-end justify-between gap-4 will-change-transform"
         >
           <div>
@@ -311,17 +322,17 @@ export default function Portfolio() {
           <p className="text-sm sm:text-[15px] text-[#6e6e73] max-w-sm leading-relaxed">
             {folderOpen
               ? "Click any card to flip it around and inspect details."
-              : "Click the folder below to unpack all After Effects .AEP releases."}
+              : "Click the folder below to unpack all project files, web builds & Adobe scripts."}
           </p>
         </motion.div>
 
-        {/* Centerpiece: 3D Water-Bubble Liquid Glass Stage */}
+        {/* Centerpiece: White iOS Liquid Glass Bubble Stage */}
         <motion.div
-          initial={{ opacity: 0, y: 56, scale: 0.93 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.14 }}
-          transition={{ type: "spring", stiffness: 140, damping: 20, mass: 0.9 }}
-          className="relative rounded-[32px] sm:rounded-[40px] p-4 sm:p-8 md:p-10 overflow-hidden liquid-bubble-stage g-ring will-change-transform"
+          transition={{ duration: 0.5, ease: EASE_APPLE }}
+          className="relative rounded-[32px] sm:rounded-[40px] p-4 sm:p-8 md:p-10 overflow-hidden ios-clear-glass will-change-transform"
         >
           {/* Glossy Top Bubble Dome Sheen & Specular Rim */}
           <div className="ios-bubble-sheen" aria-hidden="true" />
@@ -329,41 +340,31 @@ export default function Portfolio() {
 
           {/* Top Stage Header */}
           <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="flex items-center gap-1.5" aria-hidden="true">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#EA4335] liquid-bead liquid-bead-shift" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#FBBC05] liquid-bead liquid-bead-shift" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#34A853] liquid-bead liquid-bead-shift" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#4285F4] liquid-bead liquid-bead-shift" />
-              </div>
-              <svg
-                viewBox="0 0 32 32"
-                className="w-6 h-6 sm:w-7 sm:h-7 text-[#1d1d1f]/25"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M16 1c1 9 6 14 15 15-9 1-14 6-15 15-1-9-6-14-15-15 9-1 14-6 15-15z" />
-              </svg>
-            </div>
+            <svg
+              viewBox="0 0 32 32"
+              className="w-7 h-7 sm:w-9 sm:h-9 text-[#1d1d1f]/25"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M16 1c1 9 6 14 15 15-9 1-14 6-15 15-1-9-6-14-15-15 9-1 14-6 15-15z" />
+            </svg>
 
             <div className="flex items-center gap-2">
               {folderOpen && (
                 <button
                   type="button"
                   onClick={handleCloseFolder}
-                  className="liquid-bubble-inner g-ring-hover inline-flex items-center gap-1.5 text-[#1d1d1f] text-[11px] sm:text-xs font-medium px-3.5 py-1.5 rounded-full cursor-pointer"
+                  className="ios-clear-pill inline-flex items-center gap-1.5 text-[#1d1d1f] hover:bg-white text-[11px] sm:text-xs font-medium px-3.5 py-1.5 rounded-full transition-colors cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                   <span>Close Folder</span>
                 </button>
               )}
-              <span className="liquid-bubble-inner text-[#1d1d1f] text-[11px] sm:text-xs font-medium px-3.5 py-1.5 rounded-full">
+              <span className="ios-clear-pill text-[#1d1d1f] text-[11px] sm:text-xs font-medium px-3.5 py-1.5 rounded-full">
                 {loading ? "Loading..." : `${videos.length} Releases`}
               </span>
             </div>
           </div>
-
-          <div aria-hidden="true" className="liquid-divider relative z-10 mt-3.5" />
 
           {/* Interactive Folder -> Cards Pull Upward Out of Folder & Folder Disappears */}
           <div className="relative z-10">
@@ -389,15 +390,14 @@ export default function Portfolio() {
                     initial={
                       hasOpenedOnce
                         ? false
-                        : { opacity: 0, y: 42, scale: 0.86 }
+                        : { opacity: 0, y: 28 }
                     }
-                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: false, amount: 0.2 }}
                     transition={{
-                      type: "spring",
-                      stiffness: 180,
-                      damping: 20,
-                      delay: hasOpenedOnce ? 0 : 0.1,
+                      duration: 0.45,
+                      delay: hasOpenedOnce ? 0 : 0.08,
+                      ease: EASE_APPLE,
                     }}
                   >
                     <div
@@ -621,7 +621,7 @@ export default function Portfolio() {
                               Project Pack
                             </h3>
                             <p className="text-[11px] sm:text-xs font-medium text-white/80 mt-0.5">
-                              2026 · After Effects .AEP
+                              2026 · Projects &amp; .AEP
                             </p>
                           </div>
 
@@ -662,13 +662,13 @@ export default function Portfolio() {
                             key={cat}
                             type="button"
                             onClick={() => {
-                              setFlippedId(null);
+                              setFlippedIds([]);
                               setActiveCategory(cat);
                             }}
-                            className={`text-xs font-medium px-3.5 py-1.5 rounded-full transition-all cursor-pointer ${
+                            className={`text-xs font-medium px-3.5 py-1.5 rounded-full transition-colors cursor-pointer ${
                               isSelected
-                                ? "liquid-bubble-cta text-white"
-                                : "liquid-bubble-inner text-[#6e6e73] hover:text-[#1d1d1f]"
+                                ? "bg-[#1d1d1f] text-white"
+                                : "ios-clear-pill text-[#6e6e73] hover:text-[#1d1d1f]"
                             }`}
                           >
                             {cat}
@@ -688,7 +688,7 @@ export default function Portfolio() {
                   ) : (
                     <div className={`grid gap-4 sm:gap-5 ${gridClassName}`}>
                       {filteredVideos.map((item, idx) => {
-                        const isFlipped = flippedId === item.id;
+                        const isFlipped = flippedIds.includes(item.id);
                         const cols = Math.min(
                           Math.max(filteredVideos.length, 1),
                           4
@@ -775,18 +775,18 @@ export default function Portfolio() {
                                     backfaceVisibility: "hidden",
                                     WebkitBackfaceVisibility: "hidden",
                                   }}
-                                  className="relative rounded-[24px] liquid-bubble-stage g-ring-soft p-2.5 flex flex-col justify-between"
+                                  className="relative rounded-[24px] bg-white p-2.5 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.14)] ring-1 ring-black/[0.06] flex flex-col justify-between"
                                 >
-                                  <div className="relative w-full aspect-square rounded-[18px] bg-white/45 overflow-hidden">
+                                  <div className="relative w-full aspect-square rounded-[18px] bg-[#f5f5f7] overflow-hidden">
                                     <img
                                       src={item.thumbnailUrl || item.url}
                                       alt={item.title}
                                       loading="lazy"
                                       decoding="async"
-                                      className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                                     />
 
-                                    <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 liquid-bubble-inner text-[#1d1d1f] text-[10px] font-medium px-2.5 py-0.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                                    <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 bg-white/90 backdrop-blur-sm text-[#1d1d1f] text-[10px] font-medium px-2.5 py-0.5 rounded-full shadow-xs opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                                       <span>Flip</span>
                                       <RotateCw className="w-3 h-3" />
                                     </span>
@@ -796,8 +796,8 @@ export default function Portfolio() {
                                     <h3 className="text-[13px] sm:text-sm font-semibold text-[#1d1d1f] tracking-[-0.015em] truncate">
                                       {item.title}
                                     </h3>
-                                    <span className="shrink-0 liquid-bubble-inner text-[#1d1d1f] text-[11px] font-semibold px-2.5 py-1 rounded-full">
-                                      {formatCompactPrice(item.price)}
+                                    <span className="shrink-0 bg-[#f5f5f7] text-[#1d1d1f] text-[11px] font-semibold px-2.5 py-1 rounded-full">
+                                      {formatCompactPrice(item.price, item)}
                                     </span>
                                   </div>
                                 </div>
@@ -809,15 +809,15 @@ export default function Portfolio() {
                                     WebkitBackfaceVisibility: "hidden",
                                     transform: "rotateY(180deg)",
                                   }}
-                                  className="!absolute inset-0 rounded-[24px] liquid-bubble-stage g-ring-soft p-5 flex flex-col justify-between text-left"
+                                  className="!absolute inset-0 rounded-[24px] bg-white p-5 shadow-[0_22px_46px_-14px_rgba(0,0,0,0.18)] ring-1 ring-black/[0.08] flex flex-col justify-between text-left"
                                 >
                                   <div className="min-w-0">
                                     <div className="flex items-center justify-between gap-2 mb-3">
-                                      <span className="text-[10px] font-medium liquid-bubble-inner text-[#6e6e73] px-2.5 py-0.5 rounded-full truncate">
+                                      <span className="text-[10px] font-medium bg-[#f5f5f7] text-[#6e6e73] px-2.5 py-0.5 rounded-full truncate">
                                         {item.category || "AMV"}
                                       </span>
                                       <span className="text-xs font-semibold text-[#1d1d1f] shrink-0">
-                                        {formatPrice(item.price)}
+                                        {formatPrice(item.price, item)}
                                       </span>
                                     </div>
 
@@ -825,12 +825,10 @@ export default function Portfolio() {
                                       {item.title}
                                     </h3>
 
-                                    <div aria-hidden="true" className="liquid-divider my-2.5" />
-
-                                    <p className="text-xs text-[#6e6e73] leading-relaxed line-clamp-4">
-                                      After Effects .AEP project file — organized
-                                      layers, custom shake, color correction &amp;
-                                      plugins ready to study and reuse.
+                                    <p className="text-xs text-[#6e6e73] leading-relaxed mt-2.5 line-clamp-4">
+                                      {item.summary ||
+                                        item.description ||
+                                        "After Effects .AEP project file — organized layers, custom shake, color correction & plugins ready to study and reuse."}
                                     </p>
                                   </div>
 
@@ -841,7 +839,7 @@ export default function Portfolio() {
                                         e.stopPropagation();
                                         setSelectedProject(item);
                                       }}
-                                      className="w-full min-h-[40px] rounded-full bg-[#1d1d1f] liquid-bubble-cta text-white text-xs font-medium py-2.5 px-3 flex items-center justify-center gap-1.5 cursor-pointer"
+                                      className="w-full min-h-[40px] rounded-full bg-[#1d1d1f] hover:bg-[#333336] text-white text-xs font-medium py-2.5 px-3 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                                     >
                                       <span>Open Full Details</span>
                                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -851,7 +849,9 @@ export default function Portfolio() {
                                       type="button"
                                       onClick={(e) => {
                                         e.stopPropagation();
-                                        setFlippedId(null);
+                                        setFlippedIds((prev) =>
+                                          prev.filter((x) => x !== item.id)
+                                        );
                                       }}
                                       className="inline-flex items-center justify-center gap-1 w-full text-[11px] font-medium text-[#6e6e73] hover:text-[#1d1d1f] py-1 transition-colors cursor-pointer"
                                     >
@@ -872,16 +872,14 @@ export default function Portfolio() {
             </AnimatePresence>
           </div>
 
-          <div aria-hidden="true" className="liquid-divider relative z-10 mb-3.5" />
-
           {/* Stage Bottom Bar */}
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pt-2">
             {/* Bottom Left: Instagram Link */}
             <a
               href={igUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="liquid-bubble-inner g-ring-hover group inline-flex flex-col text-[#1d1d1f] px-3.5 py-2 rounded-2xl"
+              className="ios-clear-pill group inline-flex flex-col text-[#1d1d1f] px-3.5 py-2 rounded-2xl hover:opacity-85 transition-opacity"
             >
               <span className="text-[10px] sm:text-[11px] font-medium text-[#6e6e73]">
                 Get link on Instagram
@@ -913,9 +911,9 @@ export default function Portfolio() {
             )}
 
             {/* Bottom Right: Micro Label */}
-            <div className="liquid-bubble-inner px-3.5 py-2 rounded-2xl text-right text-[11px] sm:text-xs font-semibold leading-tight text-[#1d1d1f]">
-              <p>After Effects</p>
-              <p className="text-[#6e6e73] font-medium">.AEP Files</p>
+            <div className="ios-clear-pill px-3.5 py-2 rounded-2xl text-right text-[11px] sm:text-xs font-semibold leading-tight text-[#1d1d1f]">
+              <p>Creative &amp; Dev</p>
+              <p className="text-[#6e6e73] font-medium">.AEP · Web · Scripts</p>
             </div>
           </div>
         </motion.div>
@@ -945,11 +943,11 @@ export default function Portfolio() {
                   role="dialog"
                   aria-modal="true"
                   aria-labelledby="project-modal-title"
-                  className="relative z-10 liquid-bubble g-ring rounded-[28px] sm:rounded-[32px] max-w-4xl w-full max-h-[88vh] overflow-hidden flex flex-col md:flex-row"
+                  className="relative z-10 bg-white rounded-[28px] sm:rounded-[32px] max-w-4xl w-full max-h-[88vh] overflow-hidden flex flex-col md:flex-row shadow-[0_32px_80px_-20px_rgba(0,0,0,0.35)] border border-black/[0.08]"
                   onClick={(e) => e.stopPropagation()}
                 >
                   {/* Left Media Pane */}
-                  <div className="relative z-10 md:w-[48%] bg-white/35 p-4 sm:p-6 flex items-center justify-center shrink-0 border-b md:border-b-0 md:border-r border-white/60">
+                  <div className="md:w-[48%] bg-[#f5f5f7] p-4 sm:p-6 flex items-center justify-center shrink-0 border-b md:border-b-0 md:border-r border-black/[0.06]">
                     <img
                       src={selectedProject.thumbnailUrl || selectedProject.url}
                       alt={selectedProject.title}
@@ -958,14 +956,16 @@ export default function Portfolio() {
                   </div>
 
                   {/* Right Details Pane */}
-                  <div className="relative z-10 md:w-[52%] flex-1 min-h-0 flex flex-col overflow-y-auto bg-white/45">
-                    <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-white/55 backdrop-blur-md border-b border-white/60">
+                  <div className="md:w-[52%] flex-1 min-h-0 flex flex-col overflow-y-auto bg-white">
+                    <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-white/90 backdrop-blur-md border-b border-black/[0.06]">
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-medium text-[#6e6e73]">
-                          Project File
+                          {isShowcaseItem(selectedProject)
+                            ? "Project Showcase"
+                            : "Project File"}
                         </span>
                         {selectedProject.category && (
-                          <span className="liquid-bubble-inner text-[#1d1d1f] text-[11px] font-medium px-2.5 py-0.5 rounded-full">
+                          <span className="bg-[#f5f5f7] text-[#1d1d1f] text-[11px] font-medium px-2.5 py-0.5 rounded-full">
                             {selectedProject.category}
                           </span>
                         )}
@@ -974,7 +974,7 @@ export default function Portfolio() {
                         type="button"
                         onClick={() => setSelectedProject(null)}
                         aria-label="Close project details"
-                        className="min-w-[36px] min-h-[36px] rounded-full liquid-bubble-inner text-[#1d1d1f] flex items-center justify-center cursor-pointer"
+                        className="min-w-[36px] min-h-[36px] rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] flex items-center justify-center transition-colors cursor-pointer"
                       >
                         <X className="w-4 h-4" />
                       </button>
@@ -989,20 +989,37 @@ export default function Portfolio() {
                           {selectedProject.title}
                         </h3>
                         <p className="text-lg font-medium text-[#6e6e73] mt-1">
-                          {formatPrice(selectedProject.price)}
+                          {formatPrice(selectedProject.price, selectedProject)}
                         </p>
                       </div>
 
-                      <a
-                        href={discordUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        id="buy-now-btn"
-                        className="w-full min-h-[44px] rounded-full bg-[#1d1d1f] liquid-bubble-cta text-white text-sm font-medium px-5 py-3 flex items-center justify-center gap-2"
-                      >
-                        <span>Order via Discord</span>
-                        <ExternalLink className="w-4 h-4" />
-                      </a>
+                      {selectedProject.projectUrl ? (
+                        <a
+                          href={selectedProject.projectUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          id="buy-now-btn"
+                          className="w-full min-h-[44px] rounded-full bg-[#1d1d1f] hover:bg-[#333336] text-white text-sm font-medium px-5 py-3 flex items-center justify-center gap-2 transition-colors"
+                        >
+                          <span>View Project</span>
+                          <ExternalLink className="w-4 h-4" />
+                        </a>
+                      ) : (
+                        <a
+                          href={discordUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          id="buy-now-btn"
+                          className="w-full min-h-[44px] rounded-full bg-[#1d1d1f] hover:bg-[#333336] text-white text-sm font-medium px-5 py-3 flex items-center justify-center gap-2 transition-colors"
+                        >
+                          <span>
+                            {isShowcaseItem(selectedProject)
+                              ? "Ask / Collaborate via Discord"
+                              : "Order via Discord"}
+                          </span>
+                          <ExternalLink className="w-4 h-4" />
+                        </a>
+                      )}
 
                       {(selectedProject.tiktokUrl || selectedProject.igUrl) && (
                         <div className="flex flex-wrap gap-2">
@@ -1011,7 +1028,7 @@ export default function Portfolio() {
                               href={selectedProject.tiktokUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="flex-1 min-w-[140px] min-h-[44px] rounded-full liquid-bubble-inner text-[#1d1d1f] text-xs font-medium px-4 py-2.5 flex items-center justify-center gap-1.5"
+                              className="flex-1 min-w-[140px] min-h-[44px] rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-xs font-medium px-4 py-2.5 flex items-center justify-center gap-1.5 transition-colors"
                             >
                               <span>Watch on TikTok</span>
                               <ArrowUpRight className="w-3.5 h-3.5 text-[#6e6e73]" />
@@ -1022,7 +1039,7 @@ export default function Portfolio() {
                               href={selectedProject.igUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="flex-1 min-w-[140px] min-h-[44px] rounded-full liquid-bubble-inner text-[#1d1d1f] text-xs font-medium px-4 py-2.5 flex items-center justify-center gap-1.5"
+                              className="flex-1 min-w-[140px] min-h-[44px] rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-xs font-medium px-4 py-2.5 flex items-center justify-center gap-1.5 transition-colors"
                             >
                               <span>Watch on Instagram</span>
                               <ArrowUpRight className="w-3.5 h-3.5 text-[#6e6e73]" />
@@ -1032,7 +1049,7 @@ export default function Portfolio() {
                       )}
 
                       {selectedProject.orderInfo && (
-                        <div className="liquid-bubble-inner rounded-2xl p-4">
+                        <div className="bg-[#f5f5f7] rounded-2xl p-4">
                           <p className="text-xs font-semibold text-[#1d1d1f] mb-1.5">
                             How to Order
                           </p>
@@ -1043,9 +1060,11 @@ export default function Portfolio() {
                       )}
 
                       {selectedProject.description && (
-                        <div className="liquid-bubble-inner rounded-2xl p-4">
+                        <div className="bg-[#f5f5f7] rounded-2xl p-4">
                           <p className="text-xs font-semibold text-[#1d1d1f] mb-1.5">
-                            Included &amp; Required Plugins
+                            {isShowcaseItem(selectedProject)
+                              ? "About & Tech Stack"
+                              : "Included & Required Plugins"}
                           </p>
                           <p className="text-xs sm:text-[13px] text-[#6e6e73] whitespace-pre-wrap leading-relaxed">
                             {selectedProject.description}

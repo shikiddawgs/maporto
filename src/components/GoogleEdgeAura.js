@@ -5,28 +5,35 @@ export default function GoogleEdgeAura() {
       style={{ contain: "strict" }}
       className="fixed inset-0 z-0 pointer-events-none overflow-hidden"
     >
-      {/* Left peripheral water-light caustics drifting behind the glass */}
-      <div className="absolute inset-y-0 left-[1%] sm:left-[4%] lg:left-[8%] w-[220px] sm:w-[360px] lg:w-[440px] overflow-hidden">
-        <div className="w-full g-caustic-orb-track-left" />
+      {/* Left diffused smoky pastel atmosphere */}
+      <div className="absolute inset-y-0 left-0 w-[320px] sm:w-[480px] lg:w-[580px] overflow-hidden">
+        <div className="w-full smoke-orb-track-left" />
       </div>
 
-      {/* Right peripheral water-light caustics drifting behind the glass */}
-      <div className="absolute inset-y-0 right-[1%] sm:right-[4%] lg:right-[8%] w-[220px] sm:w-[360px] lg:w-[440px] overflow-hidden">
-        <div className="w-full g-caustic-orb-track-right" />
+      {/* Right diffused smoky pastel atmosphere */}
+      <div className="absolute inset-y-0 right-0 w-[320px] sm:w-[480px] lg:w-[580px] overflow-hidden">
+        <div className="w-full smoke-orb-track-right" />
       </div>
 
-      {/* Left outer viewport edge ribbon */}
-      <div className="absolute inset-y-0 left-0 w-8 sm:w-16 lg:w-28 opacity-[0.20] sm:opacity-[0.26] g-mask-left overflow-hidden">
+      {/* Subtle top-center ambient smoke haze */}
+      <div
+        className="absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[340px] opacity-60"
+        style={{
+          background:
+            "radial-gradient(closest-side, rgba(148, 163, 184, 0.12) 0%, rgba(66, 133, 244, 0.06) 48%, transparent 100%)",
+        }}
+      />
+
+      {/* Soft peripheral edge mist */}
+      <div className="absolute inset-y-0 left-0 w-10 sm:w-20 lg:w-28 opacity-[0.09] sm:opacity-[0.13] g-mask-left overflow-hidden">
         <div className="w-full g-aura-track-y" />
       </div>
 
-      {/* Right outer viewport edge ribbon */}
-      <div className="absolute inset-y-0 right-0 w-8 sm:w-16 lg:w-28 opacity-[0.20] sm:opacity-[0.26] g-mask-right overflow-hidden">
+      <div className="absolute inset-y-0 right-0 w-10 sm:w-20 lg:w-28 opacity-[0.09] sm:opacity-[0.13] g-mask-right overflow-hidden">
         <div className="w-full g-aura-track-y-rev" />
       </div>
 
-      {/* Bottom outer viewport edge ribbon */}
-      <div className="absolute inset-x-0 bottom-0 h-6 sm:h-10 opacity-[0.16] sm:opacity-[0.20] g-mask-bottom overflow-hidden">
+      <div className="absolute inset-x-0 bottom-0 h-8 sm:h-12 opacity-[0.08] sm:opacity-[0.11] g-mask-bottom overflow-hidden">
         <div className="h-full g-aura-track-x" />
       </div>
     </div>
